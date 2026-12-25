@@ -1,0 +1,4 @@
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:30:9: Unresolved reference 'compileSdkMinor'.
+FAILURE: Build failed with an exception.
+* What went wrong:
+Script compilation error:
