@@ -26,10 +26,14 @@ kotlin {
 
     androidLibrary {
         namespace = "io.github.romankolov.composepdf"
-        // Compose 1.13 requires compileSdk 37.1+; the minor version is expressed as a preview SDK
-        // because the Kotlin Multiplatform Android DSL only exposes `compileSdkPreview` for it.
-        compileSdkPreview = "37.2"
+        compileSdk = 37
         minSdk = 24
+        // Compose 1.13 requires compileSdk 37.1+. The minor SDK version is only exposed by newer
+        // AGP releases, so it is applied reflectively to stay compatible with older toolchains.
+        runCatching {
+            javaClass.methods.firstOrNull { it.name == "setCompileSdkMinor" }?.invoke(this, 2)
+                ?: throw NoSuchMethodException("setCompileSdkMinor")
+        }.onFailure { println("compos-pdf: this AGP does not support compileSdkMinor (${it.message})") }
         println("ANDROID_DSL_MEMBERS: " + this.javaClass.methods.map { it.name }.distinct().sorted().joinToString(","))
 
     }
