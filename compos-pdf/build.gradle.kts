@@ -26,7 +26,7 @@ kotlin {
 
     androidLibrary {
         namespace = "io.github.romankolov.composepdf"
-        compileSdk = 36
+        compileSdk = 37
         minSdk = 24
 
     }
