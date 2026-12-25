@@ -1,0 +1,139 @@
+
+===== kotlin-gradle-plugin (latest) =====
+2.4.20-RC3
+2.4.20
+2.4.21-RC
+2.4.21
+2.5.0-Beta1
+2.5.0-Beta2
+2.5.0-RC
+2.5.0-RC2
+2.5.0
+2.5.20-Beta1
+
+===== compose-gradle-plugin (latest) =====
+1.12.0
+1.12.1
+1.12.2
+1.13.0-alpha01
+1.13.0-alpha02
+1.13.0-beta01
+1.13.0-beta02
+1.13.0-rc01
+1.13.0
+1.14.0-alpha01
+
+===== compose 1.13.0 gradle plugin pom (kotlin compatible) =====
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <artifactId>compose-gradle-plugin</artifactId>
+    <version>1.13.0</version>
+            <artifactId>hot-reload-gradle-plugin</artifactId>
+            <version>1.3.0</version>
+
+===== compose runtime / ui artifact latest =====
+-- runtime/runtime
+<release>1.14.0-alpha01</release>
+-- ui/ui
+<release>1.14.0-alpha01</release>
+
+===== ui-desktop 1.13.0 pom dependencies =====
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <groupId>org.jetbrains.compose.ui</groupId>
+    <artifactId>ui-desktop</artifactId>
+    <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-geometry</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-graphics</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-test</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-test-junit4</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-text</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-tooling</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-tooling-data</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-tooling-preview</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-unit</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-util</artifactId>
+                <version>1.13.0</version>
+                <groupId>org.jetbrains.compose.ui</groupId>
+                <artifactId>ui-backhandler</artifactId>
+                <version>1.13.0</version>
+            <groupId>androidx.annotation</groupId>
+            <artifactId>annotation-jvm</artifactId>
+            <version>1.9.1</version>
+grep: write error: Broken pipe
+
+===== ui-skiko artifacts =====
+ui-skiko: 200
+ui-skiko-desktop: 200
+
+===== AGP versions =====
+9.5.3
+9.6.0-alpha01
+9.6.0-alpha02
+9.6.0-alpha03
+9.6.0-alpha04
+9.6.0-alpha05
+9.6.0-alpha06
+9.6.0-alpha07
+9.6.0-alpha08
+9.6.0-alpha09
+9.6.0-rc01
+9.7.0-alpha01
+
+===== gradle current =====
+  "version" : "9.9.4",
+  "downloadUrl" : "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
+
+===== kotlinx-coroutines latest =====
+1.11.0-rc01
+1.11.0-rc02
+1.11.0
+1.12.0-rc01
+
+===== toolchain =====
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+android-34
+android-34-ext10
+android-34-ext11
+android-34-ext12
+android-34-ext8
+android-35
+android-35-ext14
+android-35-ext15
+android-36
+android-36-ext18
+android-36-ext19
+android-36.1
+android-37.0
+android-37.1
+android-37.2
+android-37.2-beta1
+android-37.2-beta2
+android-37.2-beta3
+android-37.2-ext25
+android-38.0-beta1
+34.0.0
+35.0.0
+35.0.1
+36.0.0
+36.1.0
+37.0.0
