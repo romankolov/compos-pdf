@@ -85,3 +85,29 @@ publishing {
         }
     }
 }
+
+// TEMPORARY diagnostics used by CI to discover the exact AGP Kotlin Multiplatform DSL.
+tasks.register("printAndroidDsl") {
+    doLast {
+        println("== extension names ==")
+        extensions.names.sorted().forEach { println("  $it") }
+        val ext = extensions.findByName("androidLibrary") ?: extensions.findByName("android")
+        println("== $ext ==")
+        ext?.javaClass?.methods
+            ?.map { it.name }
+            ?.filter { it.contains("sdk", ignoreCase = true) || it.contains("min", ignoreCase = true) }
+            ?.distinct()
+            ?.sorted()
+            ?.forEach { println("  $it") }
+        println("== boolean options mentioning compile sdk ==")
+        runCatching {
+            val optionClass = Class.forName("com.android.build.gradle.options.BooleanOption")
+            optionClass.enumConstants?.forEach { option ->
+                val name = (option as Enum<*>).name
+                if (name.contains("COMPILE_SDK") || name.contains("AAR") || name.contains("METADATA")) {
+                    println("  $name")
+                }
+            }
+        }.onFailure { println("  unavailable: ${it.message}") }
+    }
+}
