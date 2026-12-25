@@ -175,11 +175,12 @@ class SampleCatalogTest {
 
         // The accent colour of MenuDocument (0xFF2563EB) is reproduced exactly: JPEG always drifts a
         // little, FlateDecode never does. This is the meaningful difference for text and line art.
-        val exact = losslessPage.countPixelsNear(0xFF2563EB, tolerance = 0)
+        val accent = Color(0xFF2563EB)
+        val exact = losslessPage.countPixelsNear(accent, tolerance = 0)
         assertTrue(exact > 500, "the accent bars survive losslessly, found $exact exact pixels")
         assertEquals(
             exact,
-            losslessPage.countPixelsNear(0xFF2563EB, tolerance = 8),
+            losslessPage.countPixelsNear(accent, tolerance = 8),
             "no pixel of the accent colour drifted",
         )
     }
