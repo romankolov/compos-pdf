@@ -139,15 +139,15 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
 > Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
 > Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
 > Task :sample:convertXmlValueResourcesForJvmMain NO-SOURCE
 > Task :sample:copyNonXmlValueResourcesForJvmMain NO-SOURCE
 > Task :sample:prepareComposeResourcesTaskForJvmMain NO-SOURCE
@@ -180,22 +180,38 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:generatePomFileForKotlinMultiplatformPublication
 > Task :compos-pdf:publishKotlinMultiplatformPublicationToMavenLocal
 
-> Task :compos-pdf:compileKotlinJvm FAILED
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70:9 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-    fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-    fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:123:5 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-    fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-    fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
+> Task :compos-pdf:compileKotlinJvm
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
-> Task :compos-pdf:compileAndroidMain FAILED
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70:9 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-    fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-    fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:123:5 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-    fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-    fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211022235.json
+> Task :compos-pdf:compileAndroidMain
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
+
+> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
+> Task :compos-pdf:compressAndroidMainJavaRes
+> Task :compos-pdf:compileJvmMainJava NO-SOURCE
+> Task :compos-pdf:jvmMainClasses
+> Task :compos-pdf:mergeAndroidMainJavaResource
+> Task :compos-pdf:jvmJar
+> Task :compos-pdf:syncAndroidMainLibJars
+> Task :compos-pdf:bundleAndroidMainAar FAILED
+> Task :compos-pdf:generateMetadataFileForJvmPublication
+> Task :compos-pdf:publishJvmPublicationToMavenLocal
+> Task :sample:compileKotlinJvm
+
+> Task :compos-pdf:compileTestKotlinJvm
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:199:23 No value passed for parameter 'resultProvider'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:199:35 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:215:9 Candidate 'fun ComposeUiTest.awaitResult(resultProvider: () -> PdfResult?, timeoutMillis: Long = ...): PdfResult' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:98:19 No value passed for parameter 'resultProvider'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:98:31 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:132:19 No value passed for parameter 'resultProvider'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:132:31 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:144:13 Unresolved reference 'mainClock'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:145:27 Candidate 'fun SemanticsNodeInteractionsProvider.onRoot(useUnmergedTree: Boolean = ...): SemanticsNodeInteraction' is inapplicable because of a receiver type mismatch.
+
+> Task :compos-pdf:compileTestKotlinJvm FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211175003.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
@@ -204,33 +220,28 @@ FAILURE: Build completed with 2 failures.
 1: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':compos-pdf:compileKotlinJvm' (registered in build file 'compos-pdf/build.gradle.kts').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: CONFLICTING_JVM_DECLARATIONS
-       Kotlin compiler error
-         Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-             fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-             fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-         Location: /home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70
+A problem was found with the configuration of task ':compos-pdf:bundleAndroidMainAar' (type 'BundleAar').
+Input file does not exist
+  In plugin 'com.android.internal.version-check' type 'com.android.build.gradle.tasks.BundleAar' property 'aarMetadataCheck' specifies directory '/home/runner/work/compos-pdf/compos-pdf/compos-pdf/build/intermediates/aar_metadata_check/androidMain/checkAndroidMainAarMetadata' which doesn't exist
+    An input file was expected to be present but it doesn't exist
+    For more information, please refer to https://docs.gradle.org/9.9.4/userguide/validation_problems.html#input_file_does_not_exist in the Gradle documentation.
+    Possible solutions:
+      1. Make sure the directory exists before the task is called.
+      2. Make sure that the task which produces the directory is declared as an input.
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 ==============================================================================
 
 2: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':compos-pdf:compileAndroidMain' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+Execution failed for task ':compos-pdf:compileTestKotlinJvm' (registered in build file 'compos-pdf/build.gradle.kts').
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: CONFLICTING_JVM_DECLARATIONS
+   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
        Kotlin compiler error
-         Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
-             fun `<set-captureActive>`(`<set-?>`: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-             fun setCaptureActive(active: Boolean): Unit defined in io.github.romankolov.composepdf.internal.CaptureSession
-         Location: /home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70
+         No value passed for parameter 'resultProvider'.
+         Location: /home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:199
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -245,5 +256,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 31s
-31 actionable tasks: 31 executed
+BUILD FAILED in 1m 18s
+42 actionable tasks: 42 executed
