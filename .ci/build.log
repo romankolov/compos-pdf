@@ -19,14 +19,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:27
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:35:25: 'val runtime: String' is deprecated. Specify dependency directly.
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:36:25: 'val foundation: String' is deprecated. Specify dependency directly.
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:37:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:44:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:48:36: 'val uiTest: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:49:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:50:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:46:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:50:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:51:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:52:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
 implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
 implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
 implementation("org.jetbrains.compose.material:material:<composeVersion>")
@@ -50,6 +46,19 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
+> Task :compos-pdf:transformCommonMainDependenciesMetadata
+> Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
+> Task :compos-pdf:generateProjectStructureMetadata
+> Task :compos-pdf:metadataCommonMainProcessResources NO-SOURCE
+> Task :compos-pdf:metadataCommonMainClasses UP-TO-DATE
+> Task :compos-pdf:allMetadataJar
+> Task :compos-pdf:androidPreBuild UP-TO-DATE
+> Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
+> Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
+> Task :compos-pdf:mergeAndroidMainJniLibFolders
+> Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :compos-pdf:ensureAarMetadata
+> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -64,19 +73,6 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
 > Task :sample:generateComposeResClass SKIPPED
 > Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :compos-pdf:transformCommonMainDependenciesMetadata
-> Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
-> Task :compos-pdf:generateProjectStructureMetadata
-> Task :compos-pdf:metadataCommonMainProcessResources NO-SOURCE
-> Task :compos-pdf:metadataCommonMainClasses UP-TO-DATE
-> Task :compos-pdf:allMetadataJar
-> Task :compos-pdf:androidPreBuild UP-TO-DATE
-> Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
-> Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
-> Task :compos-pdf:mergeAndroidMainJniLibFolders
-> Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:ensureAarMetadata
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :compos-pdf:extractAndroidMainAnnotations
 > Task :compos-pdf:generateAndroidMainEmptyResourceFiles
 > Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
@@ -119,13 +115,14 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:generatePomFileForKotlinMultiplatformPublication
 > Task :compos-pdf:publishKotlinMultiplatformPublicationToMavenLocal
 
-> Task :compos-pdf:compileKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:90:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
-
 > Task :compos-pdf:compileAndroidMain
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:90:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
 > Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+
+> Task :compos-pdf:compileKotlinJvm
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:90:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
+
 > Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
@@ -157,10 +154,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 > Task :compos-pdf:compileJvmTestJava NO-SOURCE
 > Task :compos-pdf:jvmTestClasses
 > Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798213293924.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798213502143.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 25s
+BUILD SUCCESSFUL in 1m 23s
 46 actionable tasks: 46 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
