@@ -52,6 +52,8 @@ public data class PageBreakPolicy(
  *   `dp` of your composition equals one PDF point (1/72 inch), which is a good default for print.
  *   Increase it if your layouts need more granular rounding; the output stays resolution
  *   independent on Android and is rasterized at [renderDpi] on desktop.
+ * @property imageFormat page image encoding of the JVM backend ([PdfImageFormat.Png] lossless by
+ *   default, [PdfImageFormat.Jpeg] for photos). Ignored on Android, which writes vector pages.
  * @property renderDpi rasterisation resolution of the desktop backend. Ignored on Android, where
  *   the PDF is fully vector based.
  * @property metadata document metadata (title, author, ...).

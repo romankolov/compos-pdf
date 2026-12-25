@@ -208,7 +208,7 @@ fun MenuDocument() {
             "Scroll & lazy capture" to "PdfScrollHandle(LazyListState | ScrollState)",
             "Decorations" to "headers, footers, page numbers, raw DrawScope",
             "Metadata" to "title, author, subject, keywords, creator",
-            "Raster control" to "renderDpi + jpegQuality on the JVM target",
+            "Lossless pages" to "FlateDecode by default, JPEG optional",
         ).forEach { (feature, detail) ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.width(6.dp).height(24.dp).background(Color(0xFF2563EB), RoundedCornerShape(3.dp)))
