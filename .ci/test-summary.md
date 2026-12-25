@@ -2,4 +2,9 @@
 
 | module | suite | tests | failures | skipped | duration |
 |---|---|---|---|---|---|
-| - | no test results found | - | - | - | - |
+| compos-pdf | GraphicsLayerCaptureTest[jvm] | 1 | 0 | 0 | 1.023s |
+| compos-pdf | PaginationTest[jvm] | 10 | 0 | 0 | 0.007s |
+| compos-pdf | PdfExportTest[jvm] | 5 | 0 | 0 | 6.117s |
+| compos-pdf | PdfFileAssemblerTest[jvm] | 6 | 0 | 0 | 0.006s |
+| compos-pdf | PdfPageSizeTest[jvm] | 8 | 0 | 0 | 0.003s |
+| compos-pdf | ExamplePdfTest[jvm] | 3 | 0 | 0 | 2.195s |
