@@ -20,5 +20,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/publish-ci.sh /tmp/probe.log
-// probe trigger Fri Dec 25 14:33:56 UTC 2026
-# trigger 2
