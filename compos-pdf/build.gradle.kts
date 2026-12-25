@@ -41,7 +41,9 @@ kotlin {
             implementation(kotlin("test"))
         }
         jvmMain.dependencies {
-            api(compose.desktop.currentOs)
+            // AWT based page rasterisation (java.desktop) - the module deliberately does not depend
+            // on a platform specific Skia runtime, the consuming application brings its own.
+            api(compose.ui)
         }
         jvmTest.dependencies {
             implementation(kotlin("test"))
