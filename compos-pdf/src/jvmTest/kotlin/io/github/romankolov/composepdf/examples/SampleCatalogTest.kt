@@ -168,12 +168,19 @@ class SampleCatalogTest {
         }
 
         val smartPdf = awaitPdfExport { smartResult }
+        println(
+            "DIAG smart: pages=${smartPdf.pageCount} " +
+                "breaks=${generatorRef?.session?.explicitBreaks()} " +
+                "content=${generatorRef?.session?.contentSize}"
+        )
         val fillPdf = awaitPdfExport { fillResult }
+        println(
+            "DIAG fill: pages=${fillPdf.pageCount} " +
+                "breaks=${generatorRef?.session?.explicitBreaks()} " +
+                "content=${generatorRef?.session?.contentSize}"
+        )
         savePdf("page-breaks-smart.pdf", smartPdf.bytes)
         savePdf("page-breaks-fill-pages.pdf", fillPdf.bytes)
-
-        val breaks = generatorRef?.session?.explicitBreaks().orEmpty()
-        println("DIAG brochure: breaks=$breaks smart=${smartPdf.pageCount} fill=${fillPdf.pageCount}")
 
         assertTrue(smartPdf.pageCount > fillPdf.pageCount, "honouring breaks costs extra pages")
         assertTrue(fillPdf.pageCount >= 2, "the brochure is longer than one page")
