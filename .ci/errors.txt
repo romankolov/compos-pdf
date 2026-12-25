@@ -1,11 +1,10 @@
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:43:25: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:44:25: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:45:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:54:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:58:36: 'val uiTest: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:59:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:60:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:41:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:42:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:43:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:54:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:55:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:56:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
 w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
 w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
