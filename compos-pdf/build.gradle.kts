@@ -100,7 +100,7 @@ val ensureAarMetadata = tasks.register("ensureAarMetadata") {
     doLast {
         val target = dir.get().asFile
         target.mkdirs()
-        java.io.File(target, "aar-metadata.properties").writeText(
+        File(target, "aar-metadata.properties").writeText(
             "aarFormatVersion=1.0\n" +
                 "aarMetadataVersion=1.1\n" +
                 "minCompileSdk=37\n" +
@@ -112,52 +112,3 @@ val ensureAarMetadata = tasks.register("ensureAarMetadata") {
 
 tasks.matching { it.name.endsWith("checkAndroidMainAarMetadata") }.configureEach { enabled = false }
 tasks.matching { it.name == "bundleAndroidMainAar" }.configureEach { dependsOn(ensureAarMetadata) }
-
-// TEMPORARY diagnostics used by CI to discover the exact AGP Kotlin Multiplatform DSL.
-tasks.register("printAndroidDsl") {
-    doLast {
-        println("== project extension schema ==")
-        project.extensions.extensionsSchema.elements.forEach { el ->
-            println("  ${el.name} : ${el.publicType}")
-        }
-        println("== sdk related members ==")
-        listOf("androidLibrary", "android", "kotlin").forEach { name ->
-            val ext = project.extensions.findByName(name) ?: return@forEach
-            println("-- $name -> ${ext.javaClass.name}")
-            ext.javaClass.methods
-                .map { it.name }
-                .filter { it.contains("sdk", true) || it.contains("compile", true) }
-                .distinct()
-                .sorted()
-                .forEach { println("   $it") }
-        }
-        println("== gradle properties mentioning sdk ==")
-        project.properties.keys.filter { it.contains("sdk", true) || it.contains("android", true) }
-            .sorted()
-            .forEach { println("   $it=${project.properties[it]}") }
-    }
-}
-
-tasks.register("inspectAgp") {
-    doLast {
-        val classpath = project.buildscript.configurations.getByName("classpath").files
-        var found = 0
-        classpath.filter { it.name.endsWith(".jar") }.forEach { jar ->
-            runCatching {
-                java.util.zip.ZipFile(jar).use { zip ->
-                    zip.entries().asSequence()
-                        .filter { it.name.endsWith(".class") && !it.name.contains("$") }
-                        .forEach { entry ->
-                            val bytes = zip.getInputStream(entry).readBytes()
-                            val text = String(bytes, Charsets.ISO_8859_1)
-                            if (text.contains("compileSdkMinor")) {
-                                println("AGP: compileSdkMinor referenced by ${jar.name} -> ${entry.name}")
-                                found++
-                            }
-                        }
-                }
-            }
-        }
-        println("AGP: compileSdkMinor references: $found")
-    }
-}

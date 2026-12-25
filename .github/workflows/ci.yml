@@ -34,8 +34,6 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew --no-daemon --console=plain --continue \
-            :compos-pdf:printAndroidDsl \
-            :compos-pdf:inspectAgp \
             :compos-pdf:assemble \
             :compos-pdf:jvmTest \
             :compos-pdf:publishToMavenLocal \
