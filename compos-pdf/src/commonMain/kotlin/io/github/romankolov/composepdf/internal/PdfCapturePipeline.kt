@@ -67,15 +67,16 @@ private suspend fun renderUnbounded(
 
     val recorded = recordOnce(session, recordTimeoutMillis)
     val contentHeightPx = recorded.size.height.toFloat()
-    println(
-        "DIAG plan: h=$contentHeightPx body=${doc.bodyHeightPx} " +
-            "breaks=${session.explicitBreaks()} policy=${doc.config.pageBreakPolicy}"
-    )
     val slices = Paginator.plan(
         contentHeightPx = contentHeightPx,
         bodyHeightPx = doc.bodyHeightPx,
         explicitBreaksPx = session.explicitBreaks(),
         policy = doc.config.pageBreakPolicy,
+    )
+    println(
+        "DIAG plan: title=${doc.config.metadata.title} h=$contentHeightPx body=${doc.bodyHeightPx} " +
+            "breaks=${session.explicitBreaks()} policy=${doc.config.pageBreakPolicy.honorExplicitBreaks} " +
+            "slices=${slices.size} offsets=${slices.map { it.offsetPx }}"
     )
 
     val sink = createPdfPageSink(doc)
