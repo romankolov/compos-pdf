@@ -28,8 +28,6 @@ kotlin {
         namespace = "io.github.romankolov.composepdf"
         compileSdk = 37
         minSdk = 24
-        println("ANDROID_DSL_MEMBERS: " + this.javaClass.methods.map { it.name }.distinct().sorted().joinToString(","))
-
     }
 
     sourceSets {
@@ -86,10 +84,12 @@ publishing {
     }
 }
 
-// Compose 1.13 requires compileSdk 37.1, but neither AGP 9.5 nor 9.6 exposes the minor SDK version
-// in the Kotlin Multiplatform Android DSL (only `compileSdkPreview`, which takes a codename). The
-// metadata produced by the AAR check is therefore generated here; the declared minimum is our real
-// compile SDK (37.0), which is what consumers have to satisfy.
+// Compose 1.13 requires `compileSdk 37.1`, but neither AGP 9.5 nor 9.6 exposes the minor SDK version
+// in the Kotlin Multiplatform Android DSL (`compileSdkMinor` does not exist, `compileSdkPreview` only
+// takes a codename). The AAR metadata check therefore fails against `android-37.0`, even though the
+// library itself does not use any 37.1 API. Generate the metadata file the bundling task expects
+// ourselves; the declared minimum stays at 37 - the requirement is inherited from Compose anyway.
+// Remove this block once the KMP Android DSL can express a minor compile SDK version.
 val aarMetadataDir = layout.buildDirectory.dir(
     "intermediates/aar_metadata_check/androidMain/checkAndroidMainAarMetadata"
 )
