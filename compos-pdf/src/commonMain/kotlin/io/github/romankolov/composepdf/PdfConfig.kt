@@ -52,7 +52,7 @@ public data class PageBreakPolicy(
  *   `dp` of your composition equals one PDF point (1/72 inch), which is a good default for print.
  *   Increase it if your layouts need more granular rounding; the output stays resolution
  *   independent on Android and is rasterized at [renderDpi] on desktop.
- * @property imageFormat page image encoding of the JVM backend ([PdfImageFormat.Png] lossless by
+ * @property imageFormat page image encoding of the JVM backend ([PdfImageFormat.Lossless] lossless by
  *   default, [PdfImageFormat.Jpeg] for photos). Ignored on Android, which writes vector pages.
  * @property renderDpi rasterisation resolution of the desktop backend. Ignored on Android, where
  *   the PDF is fully vector based.
@@ -67,16 +67,18 @@ public data class PageBreakPolicy(
  * and shapes stay **vector** (selectable, zoomable, print sharp at any size).
  *
  * On the JVM the page has to be rasterised first, because the Compose desktop renderer (skiko) does
- * not expose Skia's PDF backend. [Png] keeps that raster lossless: no JPEG ringing around glyphs, flat
- * colours stay exact, and the file is usually similar in size for text pages. Prefer [Jpeg] for
- * photo-heavy pages or when the smallest possible file matters.
+ * not expose Skia's PDF backend. [Lossless] keeps that raster free of compression artefacts (no JPEG
+ * ringing around glyphs, exact flat colours); prefer [Jpeg] for photo-heavy pages or when the smallest
+ * possible file matters.
  */
 public enum class PdfImageFormat {
     /**
-     * Lossless page images, stored as `/FlateDecode` streams. Recommended for documents, line art and
-     * screenshots - it is the closest thing to vector output that the desktop renderer can produce.
+     * Lossless page images, stored as `/FlateDecode` (zlib compressed `DeviceRGB`) streams. Recommended
+     * for documents, line art and screenshots - it is the closest thing to vector output that the
+     * desktop renderer can produce: no ringing around glyphs, exact flat colours, and for text pages
+     * usually smaller than JPEG.
      */
-    Png,
+    Lossless,
 
     /**
      * Lossy `/DCTDecode` streams with [PdfConfig.jpegQuality]. Smaller for photographic content.
@@ -91,7 +93,7 @@ public data class PdfConfig(
     public val margins: PdfMargins = PdfMargins.all(24.dp),
     public val density: Float = 1f,
     public val renderDpi: Int = 200,
-    public val imageFormat: PdfImageFormat = PdfImageFormat.Png,
+    public val imageFormat: PdfImageFormat = PdfImageFormat.Lossless,
     public val metadata: PdfMetadata = PdfMetadata(),
     public val pageBreakPolicy: PageBreakPolicy = PageBreakPolicy.Smart,
     /** JPEG quality, only used when [imageFormat] is [PdfImageFormat.Jpeg]. */

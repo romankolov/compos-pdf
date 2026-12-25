@@ -289,7 +289,7 @@ PdfConfig(
     margins = PdfMargins.of(start = 40.dp, top = 32.dp, end = 40.dp, bottom = 32.dp),
     density = 1f,                             // content px per pt: 1f means 1 dp == 1 pt
     renderDpi = 200,                          // raster resolution on the JVM target (300 for print)
-    imageFormat = PdfImageFormat.Png,         // lossless FlateDecode; Jpeg for photos / smaller files
+    imageFormat = PdfImageFormat.Lossless,         // lossless FlateDecode; Jpeg for photos / smaller files
     jpegQuality = 90,                         // 1..100, only used with PdfImageFormat.Jpeg
     pageBreakPolicy = PageBreakPolicy.Smart,
     metadata = PdfMetadata(
@@ -320,7 +320,7 @@ different geometry (the sample app does exactly that with a "Switch to Letter" b
 | `PdfPageBreak()` | explicit page boundary inside the captured content |
 | `PdfScrollHandle(LazyListState)` / `(ScrollState)` | viewport-based capture for scrollables |
 | `PdfPageDecorator` / `PdfPageDecorationScope` / `PdfPageInfo` | per-page decoration |
-| `PdfImageFormat.Png` / `.Jpeg` | page image encoding of the JVM target (ignored on Android) |
+| `PdfImageFormat.Lossless` / `.Jpeg` | page image encoding of the JVM target (ignored on Android) |
 | `PdfResult.Success(bytes, pageCount, pageSizePt)` / `PdfResult.Failure(error)` | export result |
 | `PdfResult.getOrThrow()` | convenience unwrapping |
 | `PdfCaptureException` | thrown (or wrapped in `Failure`) when a capture cannot be completed |
@@ -350,7 +350,7 @@ not a shortcut, it is what each platform's renderer allows:
   the desktop renderer can write is therefore a raster one, which is exactly what this library does —
   as faithfully as possible:
 
-  - **lossless** by default (`PdfImageFormat.Png` → `/FlateDecode`): glyph edges are not smeared by
+  - **lossless** by default (`PdfImageFormat.Lossless` → `/FlateDecode`): glyph edges are not smeared by
     JPEG, colours are bit-exact, and text pages shrink (61 KB vs 100 KB for the same page here);
   - `renderDpi` is independent of the page size: 200 dpi for screens, **300 dpi for print**;
   - images you place in the content are embedded at the same resolution as the rest of the page.

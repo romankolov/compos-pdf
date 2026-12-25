@@ -69,7 +69,7 @@ internal class DesktopPdfPageSink(private val doc: ResolvedDocument) : PdfPageSi
         when (doc.config.imageFormat) {
             // Lossless: raw RGB scanlines compressed with zlib, the closest a rasterised page gets to
             // vector output (no ringing around glyphs, exact flat colours).
-            PdfImageFormat.Png -> assembler.addPage(
+            PdfImageFormat.Lossless -> assembler.addPage(
                 widthPt = pageWidthPt,
                 heightPt = pageHeightPt,
                 pixelWidth = pixelWidth,

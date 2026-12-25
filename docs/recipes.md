@@ -208,7 +208,7 @@ first frame (before the host is composed) is fine.
 
 ```kotlin
 // Print: 300 dpi, lossless page images, keep everything else default.
-val print = PdfConfig(renderDpi = 300, imageFormat = PdfImageFormat.Png)
+val print = PdfConfig(renderDpi = 300, imageFormat = PdfImageFormat.Lossless)
 
 // Screen / e-mail: 150 dpi, JPEG keeps photo-heavy documents small.
 val screen = PdfConfig(
