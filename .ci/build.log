@@ -38,8 +38,8 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :compos-pdf:ensureAarMetadata
+> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :compos-pdf:extractAndroidMainAnnotations FROM-CACHE
 > Task :compos-pdf:generateAndroidMainEmptyResourceFiles
 > Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
@@ -85,21 +85,22 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:compileAndroidMain
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
+> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+
 > Task :compos-pdf:compileKotlinJvm
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
-> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
 > Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes FROM-CACHE
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:jvmMainClasses
 > Task :compos-pdf:jvmJar
 > Task :compos-pdf:mergeAndroidMainJavaResource
-> Task :sample:compileKotlinJvm FROM-CACHE
 > Task :compos-pdf:syncAndroidMainLibJars
 > Task :compos-pdf:bundleAndroidMainAar
 > Task :compos-pdf:assembleAndroidMain
 > Task :compos-pdf:assemble
+> Task :sample:compileKotlinJvm FROM-CACHE
 > Task :compos-pdf:generateMetadataFileForAndroidPublication
 > Task :compos-pdf:publishAndroidPublicationToMavenLocal
 > Task :compos-pdf:generateMetadataFileForJvmPublication
@@ -121,10 +122,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 > Task :compos-pdf:compileJvmTestJava NO-SOURCE
 > Task :compos-pdf:jvmTestClasses
 > Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798218338030.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798218539174.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 47s
+BUILD SUCCESSFUL in 50s
 46 actionable tasks: 42 executed, 4 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
