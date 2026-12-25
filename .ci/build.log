@@ -55,25 +55,8 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:ensureAarMetadata
 > Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
-> Task :compos-pdf:extractAndroidMainAnnotations
-> Task :compos-pdf:generateAndroidMainEmptyResourceFiles
-> Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
-> Task :compos-pdf:prepareAndroidMainArtProfile
-> Task :compos-pdf:prepareLintJarForPublish
-> Task :compos-pdf:writeAndroidMainAarMetadata
-> Task :compos-pdf:processAndroidMainManifest
-> Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
-> Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :compos-pdf:ensureAarMetadata
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -88,6 +71,23 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
 > Task :sample:generateComposeResClass SKIPPED
 > Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :compos-pdf:extractAndroidMainAnnotations
+> Task :compos-pdf:generateAndroidMainEmptyResourceFiles
+> Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :compos-pdf:prepareAndroidMainArtProfile
+> Task :compos-pdf:prepareLintJarForPublish
+> Task :compos-pdf:writeAndroidMainAarMetadata
+> Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
+> Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
+> Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :compos-pdf:processAndroidMainManifest
 > Task :compos-pdf:assembleJvmMainResources
 > Task :compos-pdf:jvmProcessResources
 > Task :compos-pdf:processJvmMainResources SKIPPED
@@ -117,11 +117,11 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
 > Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 
 > Task :compos-pdf:compileKotlinJvm
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
-> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:jvmMainClasses
@@ -152,10 +152,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 > Task :compos-pdf:compileJvmTestJava NO-SOURCE
 > Task :compos-pdf:jvmTestClasses
 > Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798213858396.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798214039326.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 44s
+BUILD SUCCESSFUL in 1m 47s
 46 actionable tasks: 46 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
