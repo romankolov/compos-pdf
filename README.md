@@ -351,7 +351,8 @@ not a shortcut, it is what each platform's renderer allows:
   as faithfully as possible:
 
   - **lossless** by default (`PdfImageFormat.Lossless` → `/FlateDecode`): glyph edges are not smeared by
-    JPEG, colours are bit-exact, and text pages shrink (61 KB vs 100 KB for the same page here);
+    JPEG, colours are bit-exact, and text pages shrink (59 KB vs 98 KB for `format-lossless.pdf` vs
+    `format-jpeg.pdf`);
   - `renderDpi` is independent of the page size: 200 dpi for screens, **300 dpi for print**;
   - images you place in the content are embedded at the same resolution as the rest of the page.
 
@@ -376,7 +377,7 @@ uploaded as the **`compos-pdf-samples`** build artifact (see
 | `scrolled-column.pdf` | `Modifier.verticalScroll` captured with `PdfScrollHandle(ScrollState)` |
 | `page-sizes-a4.pdf` · `page-sizes-letter.pdf` · `page-sizes-custom.pdf` | one composition exported at three geometries |
 | `metadata-quality.pdf` | full metadata, A5 at 300 dpi, JPEG quality 95 |
-| `format-lossless.pdf` · `format-jpeg.pdf` | the same page as lossless `/FlateDecode` and as JPEG |
+| `format-lossless.pdf` · `format-jpeg.pdf` | the same page as lossless `/FlateDecode` (59 KB) and as JPEG (98 KB) |
 | `async-content.pdf` | content that only exists after async work registered with `LocalPdfTaskTracker` |
 | `multi-invoice.pdf` · `multi-menu.pdf` | two independent generators hosted in one composition |
 
