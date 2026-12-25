@@ -66,9 +66,9 @@ Two details matter and are easy to get wrong:
   writes into the layer's recording canvas; the latter compiles as well but produces an **empty
   layer** (the content is drawn to the surrounding canvas instead). `GraphicsLayerCaptureTest`
   guards this.
-- The host must not be clipped away by its parent. `PdfCaptureHost` reports a **0×0 size** to the
-  surrounding layout, so wrapped in `Box(Modifier.clipToBounds())` the recording still works because
-  the recording happens before any clipping is applied to the node's own canvas.
+- The host reports a **0×0 size** to the surrounding layout and clips itself, so it neither shifts
+  the UI nor paints anything on screen. Recording still works because `drawWithContent` runs on the
+  node's own (0×0) canvas and writes into the layer instead of the screen.
 
 Content is measured by a custom `Layout` with `Constraints(maxWidth = bodyWidthPx, maxHeight = ∞)` in
 unbounded mode, or `maxHeight = bodyHeightPx` in viewport mode. A `Density(config.density)` and a
@@ -108,7 +108,8 @@ Guards: at most 500 pages, at most 8 consecutive stalls per scroll, per-scroll `
    → the slice of the recording that belongs to this page. Clipping in *content* space keeps the
    arithmetic independent of the page index.
 4. `drawLayer(recorded.layer)`.
-5. `sink.endPage()`, then the decorator (a second draw pass in page coordinates).
+5. The decorator, as a second draw pass in page coordinates (only when one was passed).
+6. `sink.endPage()`.
 
 `PdfPageSink` has two implementations:
 
