@@ -26,8 +26,9 @@ import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
-import androidx.compose.ui.graphics.drawscope.drawLayer
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -70,6 +71,7 @@ class GraphicsLayerDiagnosticTest {
         var recorded = IntSize.Zero
         setContent {
             val context = LocalGraphicsContext.current
+            val localDensity = LocalDensity.current
             val remembered = remember { context.createGraphicsLayer() }
             layer = remembered
             Box(
@@ -78,7 +80,7 @@ class GraphicsLayerDiagnosticTest {
                     .size(80.dp, 80.dp)
                     .drawWithContent {
                         recorded = IntSize(size.width.roundToInt(), size.height.roundToInt())
-                        remembered.record(density, layoutDirection, recorded) {
+                        remembered.record(localDensity, layoutDirection, recorded) {
                             this@drawWithContent.drawContent()
                         }
                     },
@@ -97,6 +99,7 @@ class GraphicsLayerDiagnosticTest {
         var recorded = IntSize.Zero
         setContent {
             val context = LocalGraphicsContext.current
+            val localDensity = LocalDensity.current
             val remembered = remember { context.createGraphicsLayer() }
             layer = remembered
             Box(
@@ -104,7 +107,7 @@ class GraphicsLayerDiagnosticTest {
                     .size(80.dp, 80.dp)
                     .drawWithContent {
                         recorded = IntSize(size.width.roundToInt(), size.height.roundToInt())
-                        remembered.record(density, layoutDirection, recorded) {
+                        remembered.record(localDensity, layoutDirection, recorded) {
                             this@drawWithContent.drawContent()
                         }
                         drawLayer(remembered)
