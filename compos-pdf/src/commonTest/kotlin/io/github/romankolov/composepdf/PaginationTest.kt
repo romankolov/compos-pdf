@@ -104,19 +104,18 @@ class PaginationTest {
     }
 
     @Test
-    fun theLatestFittingBreakIsPreferredWithinAPage() {
+    fun theEarliestFittingBreakIsPreferredWithinAPage() {
         val slices = Paginator.plan(
             contentHeightPx = 400f,
             bodyHeightPx = pageHeight,
             explicitBreaksPx = listOf(40f, 70f, 130f, 260f),
         )
 
-        // page 1 can end at 70 (130 would exceed the page), page 2 starts at 70 and may end at 160?
-        // 160 is the natural end, so the 130 break is used instead of 70 -> verify the sequence is
-        // monotonic and every page respects the body height.
+        // Every marker ends the page it appears on (all of them fill more than the 15 % minimum),
+        // so a document with `PdfPageBreak()` after each section gets one page per section.
+        assertEquals(listOf(0f, 40f, 70f, 130f, 230f, 330f), slices.map { it.offsetPx })
         assertTrue(slices.all { it.heightPx <= pageHeight + 0.001f })
-        assertEquals(0f, slices.first().offsetPx)
-        assertEquals(70f, slices.first().heightPx)
+        assertEquals(listOf(40f, 30f, 60f, 100f, 100f, 70f), slices.map { it.heightPx })
     }
 
     @Test

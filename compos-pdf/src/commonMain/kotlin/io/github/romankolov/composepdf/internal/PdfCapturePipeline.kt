@@ -73,12 +73,6 @@ private suspend fun renderUnbounded(
         explicitBreaksPx = session.explicitBreaks(),
         policy = doc.config.pageBreakPolicy,
     )
-    println(
-        "DIAG plan: title=${doc.config.metadata.title} h=$contentHeightPx body=${doc.bodyHeightPx} " +
-            "breaks=${session.explicitBreaks()} policy=${doc.config.pageBreakPolicy.honorExplicitBreaks} " +
-            "slices=${slices.size} offsets=${slices.map { it.offsetPx }}"
-    )
-
     val sink = createPdfPageSink(doc)
     val renderer = PdfRenderer(doc, decorator, fontFamilyResolver)
     for (slice in slices) {

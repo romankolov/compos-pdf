@@ -62,11 +62,13 @@ internal object Paginator {
             if (remaining <= EPSILON) break
 
             val naturalEnd = minOf(offset + bodyHeightPx, contentHeightPx)
-            // Prefer the latest explicit break that fits on this page and still fills it enough.
+            // Honour the *first* break on this page that still fills it enough: an explicit marker
+            // means "start a new page here", so ignoring it in favour of a later marker would put
+            // content the author wanted separated onto the same page.
             val explicitEnd = breaks
                 .asSequence()
                 .filter { it > offset + minFill && it <= naturalEnd + EPSILON }
-                .maxOrNull()
+                .minOrNull()
 
             val end = explicitEnd ?: naturalEnd
             slices += PageSlice(index, offset, end - offset)

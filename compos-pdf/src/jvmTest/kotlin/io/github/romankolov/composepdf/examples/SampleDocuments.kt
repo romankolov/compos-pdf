@@ -95,10 +95,13 @@ fun LandscapeTableDocument() {
 }
 
 /**
- * A brochure with a full bleed cover page and `PdfPageBreak()` markers.
+ * A brochure with a full bleed cover page, a table of contents and a `PdfPageBreak()` after every
+ * chapter.
  *
- * Exported twice in the sample catalogue - once with [io.github.romankolov.composepdf.PageBreakPolicy.Smart]
- * and once with `FillPages` - to show what honouring explicit breaks actually changes.
+ * Exported twice in the sample catalogue - once with
+ * [io.github.romankolov.composepdf.PageBreakPolicy.Smart] and once with `FillPages` - to show what
+ * honouring explicit breaks changes: `Smart` produces one page per chapter, `FillPages` packs the
+ * same content into as few pages as possible.
  */
 @Composable
 fun BrochureDocument() {
@@ -126,26 +129,39 @@ fun BrochureDocument() {
 
         Text("Contents", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(12.dp))
-        repeat(10) { index ->
+        repeat(6) { index ->
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Text("Chapter ${index + 1}", Modifier.weight(1f), fontSize = 12.sp)
-                Text("page ${index + 2}", fontSize = 12.sp, color = Color(0xFF64748B))
+                Text("page ${index + 3}", fontSize = 12.sp, color = Color(0xFF64748B))
             }
         }
 
         PdfPageBreak()
 
-        repeat(14) { chapter ->
-            Text("Chapter ${chapter + 1}", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "Explicit breaks are hints: the paginator honours one only when the page it would end " +
-                    "is filled to at least 15 %. With PageBreakPolicy.FillPages the markers are " +
-                    "ignored and the document simply runs to the page boundary.",
-                fontSize = 11.sp,
-                color = Color(0xFF334155),
-            )
-            Spacer(Modifier.height(14.dp))
+        repeat(6) { chapter ->
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                Text("Chapter ${chapter + 1}", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Every chapter ends with a PdfPageBreak(): with PageBreakPolicy.Smart the " +
+                        "paginator starts a new page at each marker (as long as the page it ends is " +
+                        "filled to at least 15 %), while PageBreakPolicy.FillPages ignores the " +
+                        "markers and cuts wherever the page body ends.",
+                    fontSize = 11.sp,
+                    color = Color(0xFF334155),
+                )
+                Spacer(Modifier.height(10.dp))
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(140.dp)
+                        .background(Color(0xFFEFF6FF), RoundedCornerShape(6.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("chapter ${chapter + 1} illustration", fontSize = 10.sp, color = Color(0xFF3B82F6))
+                }
+            }
+            PdfPageBreak()
         }
     }
 }

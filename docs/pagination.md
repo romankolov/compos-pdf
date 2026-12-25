@@ -33,7 +33,7 @@ offset = 0
 while remaining = contentHeight - offset > 0.5px:
     naturalEnd = min(offset + bodyHeight, contentHeight)
     candidates = breaks where break > offset + minFill and break <= naturalEnd
-    end = max(candidates) ?? naturalEnd          # latest break that still fills the page
+    end = min(candidates) ?? naturalEnd          # first break that is allowed on this page
     emit slice(offset, end - offset)
     offset = end
 ```
@@ -59,7 +59,7 @@ least `minFillRatio` of the body height:
 |---|---|
 | break at 10 % of the page | ignored (page would be nearly empty) |
 | break at 60 % of the page | page ends there |
-| two breaks on one page | the later one wins, the earlier one is dropped |
+| two breaks on one page | the page ends at the *earlier* one - a marker always starts a new page |
 | break exactly at the page end | identical to a natural break |
 | break at 0 or at the content end | ignored (it would create an empty page) |
 

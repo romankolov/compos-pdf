@@ -151,12 +151,10 @@ class SampleCatalogTest {
         )
 
         // One composition, two exports: only the page break policy differs.
-        var generatorRef: io.github.romankolov.composepdf.PdfGeneratorState? = null
         var smartResult: PdfResult? = null
         var fillResult: PdfResult? = null
         setContent {
             val generator = rememberPdfGenerator(smart)
-            generatorRef = generator
             PdfCaptureHost(generator) { BrochureDocument() }
             LaunchedEffect(Unit) {
                 smartResult = generator.export(
@@ -168,26 +166,26 @@ class SampleCatalogTest {
         }
 
         val smartPdf = awaitPdfExport { smartResult }
-        println(
-            "DIAG smart: pages=${smartPdf.pageCount} " +
-                "breaks=${generatorRef?.session?.explicitBreaks()} " +
-                "content=${generatorRef?.session?.contentSize}"
-        )
         val fillPdf = awaitPdfExport { fillResult }
-        println(
-            "DIAG fill: pages=${fillPdf.pageCount} " +
-                "breaks=${generatorRef?.session?.explicitBreaks()} " +
-                "content=${generatorRef?.session?.contentSize}"
-        )
         savePdf("page-breaks-smart.pdf", smartPdf.bytes)
         savePdf("page-breaks-fill-pages.pdf", fillPdf.bytes)
 
-        assertTrue(smartPdf.pageCount > fillPdf.pageCount, "honouring breaks costs extra pages")
+        assertTrue(
+            smartPdf.pageCount >= fillPdf.pageCount + 2,
+            "one page per chapter vs packed pages: smart=${smartPdf.pageCount} fill=${fillPdf.pageCount}",
+        )
         assertTrue(fillPdf.pageCount >= 2, "the brochure is longer than one page")
 
-        // Page 1 of the smart variant is the cover: dark navy, no page number in the footer.
+        // Page 1 of the smart variant is the cover only: dark navy block, then white until the
+        // body ends, and no page number in the footer.
         val cover = pageImages(smartPdf.bytes).first()
         assertTrue(cover.countPixelsNear(0xFF0F172A) > 10_000, "the cover is a dark block")
+        val coverBottom = cover.pxFromPoints(32f + 520f + 24f, 150)
+        val bodyBottom = cover.pxFromPoints(smart.pageSize.heightPt - 32f, 150)
+        assertTrue(
+            !cover.hasDarkPixels(coverBottom, bodyBottom),
+            "the cover page does not continue with the table of contents",
+        )
         val footerTop = cover.pxFromPoints(smart.pageSize.heightPt - 20f, 150)
         assertTrue(
             !cover.hasDarkPixels(footerTop, cover.height, threshold = 0x60),
