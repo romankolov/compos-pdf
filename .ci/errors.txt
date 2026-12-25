@@ -1,4 +1,13 @@
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:47:36: This library is experimental and can be unstable. Add @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class) annotation.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:27:5: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:36:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:37:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:38:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:45:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:49:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:50:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:51:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
 FAILURE: Build failed with an exception.
 * What went wrong:
-Script compilation error:
