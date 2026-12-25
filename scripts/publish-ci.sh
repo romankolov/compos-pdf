@@ -28,7 +28,7 @@ git config user.name "compos-pdf CI"
 git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
 # Keep artifacts published by earlier runs.
-git fetch -q --depth 1 origin ci-logs 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null
+git fetch -q origin ci-logs 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null
 mkdir -p ci
 
 for item in "${resolved[@]}"; do
@@ -43,4 +43,4 @@ printf 'updated: %s\nrun: %s\nsha: %s\n' "$(date -u +%FT%TZ)" "${GITHUB_RUN_NUMB
 
 git add -A ci
 git commit -q -m "ci: publish run ${GITHUB_RUN_NUMBER:-?} (${GITHUB_SHA:-?})" || { echo "nothing new"; exit 0; }
-git push -q --force origin HEAD:ci-logs && echo "published to ci-logs"
+git push --force origin HEAD:ci-logs && echo "published to ci-logs"
