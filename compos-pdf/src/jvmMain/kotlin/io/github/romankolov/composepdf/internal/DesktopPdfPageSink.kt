@@ -36,7 +36,7 @@ internal class DesktopPdfPageSink(private val doc: ResolvedDocument) : PdfPageSi
     private var pageWidthPt: Float = 0f
     private var pageHeightPt: Float = 0f
 
-    override var canvas: Canvas = Canvas(surfaceCanvasStub)
+    override var canvas: Canvas = surfaceCanvasStub.asComposeCanvas()
         private set
 
     override fun beginPage(widthPt: Float, heightPt: Float) {
