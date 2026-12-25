@@ -79,15 +79,19 @@ internal class PdfRenderer(
             size = pageSizePt,
         ) {
             drawRect(color = Color.White, size = pageSizePt)
-            scale(scaleX = 1f / d, scaleY = 1f / d, pivot = Offset.Zero)
-            clipRect(
-                left = bodyLeftPx,
-                top = bodyTopPx,
-                right = bodyLeftPx + bodyWidthPx,
-                bottom = bodyTopPx + sliceHeight,
-            )
-            translate(left = bodyLeftPx, top = bodyTopPx - sliceOffsetPx)
-            drawLayer(recorded.layer)
+            scale(scaleX = 1f / d, scaleY = 1f / d, pivot = Offset.Zero) {
+                translate(left = bodyLeftPx, top = bodyTopPx - sliceOffsetPx) {
+                    // Clip in content space: only the band of this page is drawn.
+                    clipRect(
+                        left = 0f,
+                        top = sliceOffsetPx,
+                        right = bodyWidthPx,
+                        bottom = sliceOffsetPx + sliceHeight,
+                    ) {
+                        drawLayer(recorded.layer)
+                    }
+                }
+            }
         }
 
         val pageDecorator = decorator
@@ -104,7 +108,7 @@ internal class PdfRenderer(
                 canvas = canvas,
                 size = Size(pageWidthPx, pageHeightPx),
             ) {
-                scale(scaleX = 1f / d, scaleY = 1f / d, pivot = Offset.Zero)
+                scale(scaleX = 1f / d, scaleY = 1f / d, pivot = Offset.Zero) {
                 val scope: DrawScope = this
                 val info = PdfPageInfo(
                     index = pageIndex,
@@ -121,6 +125,7 @@ internal class PdfRenderer(
                 pageDecorator.decorate(
                     PdfPageDecorationScope(info = info, drawScope = scope, textMeasurer = measurer)
                 )
+                }
             }
         }
 
