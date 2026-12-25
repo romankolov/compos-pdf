@@ -120,7 +120,7 @@ internal class CaptureSession {
         this.viewportMode = viewportMode
     }
 
-    fun setCaptureActive(active: Boolean) {
+    fun updateCaptureActive(active: Boolean) {
         captureActive = active
     }
 

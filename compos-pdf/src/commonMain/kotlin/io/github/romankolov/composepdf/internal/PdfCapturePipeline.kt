@@ -50,7 +50,7 @@ internal suspend fun renderDocument(
         bodyHeightPx = doc.bodyHeightPx,
         viewportMode = scrollHandle != null,
     )
-    session.setCaptureActive(true)
+    session.updateCaptureActive(true)
     try {
         awaitContentSettled(session, doc.bodyWidthPx, layoutTimeoutMillis)
         return if (scrollHandle == null) {
@@ -60,7 +60,7 @@ internal suspend fun renderDocument(
         }
     } finally {
         session.clearRecordRequest()
-        session.setCaptureActive(false)
+        session.updateCaptureActive(false)
     }
 }
 
