@@ -334,15 +334,38 @@ Page sizes are always expressed in PDF points (72 per inch), independent of the 
 
 ## Examples
 
-`compos-pdf/src/jvmTest/.../examples` contains three documents that are exported on every CI run:
+`compos-pdf/src/jvmTest/.../examples` is a sample catalogue that is exported on every CI run and
+uploaded as the **`compos-pdf-samples`** build artifact (see
+`SampleCatalogTest` and `ExamplePdfTest`):
 
-- `InvoiceDocument` — a single-page invoice with a table and a highlighted footer card.
-- `LongReportDocument` — 40 sections with explicit breaks, paged automatically.
-- `LazyListDocument` — a 200 row `LazyColumn` captured through a `PdfScrollHandle`.
+| sample PDF | shows |
+|---|---|
+| `invoice.pdf` | a single page document |
+| `long-report.pdf` | automatic pagination of a long report |
+| `landscape-table.pdf` | landscape orientation, symmetric margins, multi-page zebra table |
+| `page-breaks-smart.pdf` · `page-breaks-fill-pages.pdf` | `PdfPageBreak()` vs `PageBreakPolicy.FillPages` |
+| `letterhead-report.pdf` | header rule, centred footer, right aligned page numbers, raw `DrawScope` lines |
+| `lazy-list.pdf` · `lazy-list-a5.pdf` | `LazyColumn` captured through its viewport, two page geometries |
+| `scrolled-column.pdf` | `Modifier.verticalScroll` captured with `PdfScrollHandle(ScrollState)` |
+| `page-sizes-a4.pdf` · `page-sizes-letter.pdf` · `page-sizes-custom.pdf` | one composition exported at three geometries |
+| `metadata-quality.pdf` | full metadata, A5 at 300 dpi and JPEG quality 95 |
+| `async-content.pdf` | content that only exists after async work registered with `LocalPdfTaskTracker` |
+| `multi-invoice.pdf` · `multi-menu.pdf` | two independent generators hosted in one composition |
 
-Run `./gradlew :compos-pdf:jvmTest` and look at `compos-pdf/build/ci-out/examples/*.pdf`; the CI
-publishes them as `.ci/artifacts/examples/`. The sample desktop application (`:sample`) contains
-interactive versions of the same documents.
+Every sample also asserts what it demonstrates (page count, page size, colours in the rasterised
+pages, metadata in the PDF dictionary), so the catalogue doubles as the end-to-end test suite.
+Locally they land in `compos-pdf/build/ci-out/examples/`:
+
+```bash
+./gradlew :compos-pdf:jvmTest
+open compos-pdf/build/ci-out/examples/page-breaks-smart.pdf
+```
+
+The desktop sample application (`:sample`) contains interactive versions of the main documents:
+
+```bash
+./gradlew :sample:run
+```
 
 ## Building and testing
 
@@ -360,8 +383,9 @@ no host is present. `GraphicsLayerCaptureTest` pins the capture mechanism itself
 (`DrawScope.record` + `drawContent()`).
 
 CI (`.github/workflows/ci.yml`) runs assemble + jvmTest + publish + `:sample:compileKotlinJvm` on
-every push and publishes the logs, the test summary and the generated PDFs back into `.ci/` on the
-branch — see [.ci/README.txt](.ci/README.txt) for that read-back channel.
+every push, publishes the logs, the test summary and the generated PDFs back into `.ci/` on the
+branch (see [.ci/README.txt](.ci/README.txt)), and uploads the sample PDFs plus the HTML test report
+as the `compos-pdf-samples` artifact, downloadable from the run page.
 
 ## Limitations
 

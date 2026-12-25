@@ -49,6 +49,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/publish-ci.sh /tmp/build.log /tmp/ci-out
 
+      - name: Upload sample PDFs and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compos-pdf-samples
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            compos-pdf/build/ci-out/examples/*.pdf
+            compos-pdf/build/reports/tests/jvmTest
+            .ci/test-summary.md
+            .ci/errors.txt
+
       - name: Fail when the build failed
         if: steps.build.outcome == 'failure'
         run: exit 1
