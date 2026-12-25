@@ -29,6 +29,7 @@ import io.github.romankolov.composepdf.PdfOrientation
 import io.github.romankolov.composepdf.PdfPageSize
 import io.github.romankolov.composepdf.PdfResult
 import io.github.romankolov.composepdf.PdfScrollHandle
+import io.github.romankolov.composepdf.pageImages
 import io.github.romankolov.composepdf.rememberPdfGenerator
 import kotlin.math.roundToInt
 import kotlin.test.Test
