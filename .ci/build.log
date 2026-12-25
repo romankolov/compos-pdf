@@ -13,20 +13,6 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
-> Task :sample:checkJvmMainComposeLibrariesCompatibility
-> Task :sample:kmpPartiallyResolvedDependenciesChecker
-> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
-> Task :sample:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForJvmMain SKIPPED
-> Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :sample:generateComposeResClass SKIPPED
-> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :compos-pdf:transformCommonMainDependenciesMetadata
 > Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
 > Task :compos-pdf:generateProjectStructureMetadata
@@ -38,8 +24,8 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:ensureAarMetadata
 > Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
+> Task :compos-pdf:ensureAarMetadata
 > Task :compos-pdf:extractAndroidMainAnnotations FROM-CACHE
 > Task :compos-pdf:generateAndroidMainEmptyResourceFiles
 > Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
@@ -51,12 +37,26 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:prepareLintJarForPublish
 > Task :compos-pdf:processAndroidMainManifest FROM-CACHE
 > Task :compos-pdf:writeAndroidMainAarMetadata
+> Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
+> Task :sample:kmpPartiallyResolvedDependenciesChecker
+> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
+> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
 > Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :sample:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :sample:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :sample:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :sample:generateResourceAccessorsForJvmMain SKIPPED
+> Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :sample:generateComposeResClass SKIPPED
+> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :compos-pdf:assembleJvmMainResources
 > Task :compos-pdf:jvmProcessResources
 > Task :compos-pdf:processJvmMainResources SKIPPED
@@ -85,14 +85,13 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:compileAndroidMain
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
-> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
-
 > Task :compos-pdf:compileKotlinJvm
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 
+> Task :compos-pdf:compileJvmMainJava NO-SOURCE
+> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
 > Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes FROM-CACHE
-> Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:jvmMainClasses
 > Task :compos-pdf:jvmJar
 > Task :compos-pdf:mergeAndroidMainJavaResource
@@ -100,32 +99,80 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotl
 > Task :compos-pdf:bundleAndroidMainAar
 > Task :compos-pdf:assembleAndroidMain
 > Task :compos-pdf:assemble
-> Task :sample:compileKotlinJvm FROM-CACHE
 > Task :compos-pdf:generateMetadataFileForAndroidPublication
 > Task :compos-pdf:publishAndroidPublicationToMavenLocal
 > Task :compos-pdf:generateMetadataFileForJvmPublication
 > Task :compos-pdf:publishJvmPublicationToMavenLocal
 > Task :compos-pdf:publishToMavenLocal
+> Task :sample:compileKotlinJvm
 
 > Task :compos-pdf:compileTestKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/GraphicsLayerCaptureTest.kt:61:57 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:57:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:82:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:106:43 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:145:49 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:182:46 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:48:28 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:55:31 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:64:29 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:157:71 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:62:20 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:63:25 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:63:38 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:103:23 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:104:27 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:64 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:71 Argument type mismatch: actual type is 'String', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:72 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:79 Argument type mismatch: actual type is 'String', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:107:32 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:107:48 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:133:20 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:65 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:72 Argument type mismatch: actual type is 'String', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:135:66 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:171:28 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:172:24 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:35 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:51 Unresolved reference 'width'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:58 Argument type mismatch: actual type is 'String', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:177:50 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:181:42 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:230:21 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:240:51 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:243:26 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:243:26 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:245:60 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:263:21 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:264:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:264:49 Argument type mismatch: actual type is 'String', but 'Double' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:267:32 Cannot infer type for value parameter 'index'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:267:39 Cannot infer type for value parameter 'page'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:274:41 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:274:69 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:9 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:48 Cannot infer type for value parameter 'index'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:55 Cannot infer type for value parameter 'page'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:301:51 Unresolved reference 'height'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:336:20 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:371:9 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:371:23 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:372:23 Unresolved reference 'pageImages'.
 
-> Task :compos-pdf:compileJvmTestJava NO-SOURCE
-> Task :compos-pdf:jvmTestClasses
-> Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798218539174.json
+> Task :compos-pdf:compileTestKotlinJvm FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798219663936.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 50s
-46 actionable tasks: 42 executed, 4 from cache
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compos-pdf:compileTestKotlinJvm' (registered in build file 'compos-pdf/build.gradle.kts').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'pageImages'.
+         Location: /home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:62
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 27s
+45 actionable tasks: 42 executed, 3 from cache
