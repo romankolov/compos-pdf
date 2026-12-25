@@ -14,342 +14,74 @@ For more details see https://docs.gradle.org/9.9.4/release-notes.html
 
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:27:5: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:43:25: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:44:25: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:45:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:52:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:56:36: 'val uiTest: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:57:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:58:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:114:17: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:116:50: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:103:14: Unresolved reference 'io' on receiver of type 'JavaPluginExtension'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:146:13: Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:147:22: Unresolved reference 'util' on receiver of type 'JavaPluginExtension'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:147:31: Unresolved reference 'ZipFile'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:147:44: Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:147:44: Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:147:50: Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:148:25: Unresolved reference 'entries'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:149:35: Unresolved reference 'it'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:149:66: Unresolved reference 'it'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:150:36: Cannot infer type for value parameter 'entry'. Specify it explicitly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:151:45: Unresolved reference 'getInputStream'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:154:100: Unresolved reference 'name'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211694893.json
 
-> Configure project :compos-pdf
-compos-pdf: this AGP does not support compileSdkMinor (setCompileSdkMinor)
-ANDROID_DSL_MEMBERS: aarMetadata,androidResources,attachModelProperties,attachOwner,attributes,buildToolsVersion,compileSdk,compileSdkExtension,compileSdkPreview,compilerOptions,enableCoreLibraryDesugaring,equals,generatedFrom,getAarMetadata,getAndroidResources,getApiElementsConfiguration,getApiElementsConfigurationName,getApiElementsPublishedConfiguration,getArtifactsTaskName,getAsDynamicObject,getAttributes,getBuildToolsVersion,getClass,getCompilations,getCompileSdk,getCompileSdkExtension,getCompileSdkPreview,getCompilerOptions,getComponents,getConventionMapping,getDelegate$kotlin_gradle_plugin_common,getDisambiguationClassifier,getEnableCoreLibraryDesugaring,getEnableJavaSources$gradle_core,getExperimentalProperties,getExtensions,getExtras,getKotlinComponents,getLint,getLocalDependencySelection,getLogger$kotlin_gradle_plugin_common,getMetaClass,getMinSdk,getMinSdkPreview,getModelIdentityDisplayName,getName,getNamespace,getOptimization,getPackaging,getPlatformType,getPreset,getProject,getProperty,getPublishable,getResourcesElementsConfigurationName,getRuntimeElementsConfiguration,getRuntimeElementsConfigurationName,getRuntimeElementsPublishedConfiguration,getSourcesElementsConfiguration,getSourcesElementsConfigurationName,getSourcesElementsPublishedConfiguration,getTargetName,getTargetPreset,getTaskThatOwnsThisObject,getTestCoverage,getTestNamespace,hasProperty,hasUsefulDisplayName,hashCode,invokeMethod,isSourcesPublishable,jvmToolchain,lint,localDependencySelection,mavenPublication,minSdk,minSdkPreview,namespace,notify,notifyAll,onPublicationCreated,optimization,packaging,publicType,setBuildToolsVersion,setCompileSdk,setCompileSdkExtension,setCompileSdkPreview,setEnableCoreLibraryDesugaring,setMetaClass,setMinSdk,setMinSdkPreview,setNamespace,setProperty,setSourcesPublishable,setTestNamespace,sourcesPublishable,testCoverage,testNamespace,toString,useLibrary,wait,withDeviceTest,withDeviceTestBuilder,withHostTest,withHostTestBuilder,withJava,withSourcesJar
-WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
-Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
+FAILURE: Build failed with an exception.
 
-> Task :compos-pdf:printAndroidDsl
-== project extension schema ==
-  ext : org.gradle.api.plugins.ExtraPropertiesExtension
-  libs : org.gradle.accessors.dm.LibrariesForLibs
-  versionCatalogs : org.gradle.api.artifacts.VersionCatalogsExtension
-  kotlin : org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-  kotlinTestRegistry : org.jetbrains.kotlin.gradle.testing.internal.KotlinTestsRegistry
-  base : org.gradle.api.plugins.BasePluginExtension
-  sourceSets : org.gradle.api.tasks.SourceSetContainer
-  reporting : org.gradle.api.reporting.ReportingExtension
-  javaToolchains : org.gradle.jvm.toolchain.JavaToolchainService
-  java : org.gradle.api.plugins.JavaPluginExtension
-  composeCompiler : org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
-  compose : org.jetbrains.compose.ComposeExtension
-  androidComponents : com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
-  publishing : org.gradle.api.publish.PublishingExtension
-  kotlinScripting : org.jetbrains.kotlin.gradle.scripting.ScriptingExtension
-  composeHotReload : org.jetbrains.compose.reload.gradle.ComposeHotReloadExtension
-== sdk related members ==
--- kotlin -> org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension_Decorated
-   compilerOptions
-   getCompilerOptions
-   getCompilerVersion
-   getCompilerVersion$annotations
-   getDefaultJsCompilerType
-   setCompilerVersion
-== gradle properties mentioning sdk ==
-   android.useAndroidX=true
-   androidComponents=extension 'androidComponents'
-   androidPreBuild=task ':compos-pdf:androidPreBuild'
-   androidSourcesJar=task ':compos-pdf:androidSourcesJar'
-   assembleAndroidMain=task ':compos-pdf:assembleAndroidMain'
-   bundleAndroidMainAar=task ':compos-pdf:bundleAndroidMainAar'
-   checkAndroidMainAarMetadata=task ':compos-pdf:checkAndroidMainAarMetadata'
-   compileAndroidMain=task ':compos-pdf:compileAndroidMain'
-   compressAndroidMainJavaRes=task ':compos-pdf:compressAndroidMainJavaRes'
-   convertXmlValueResourcesForAndroidMain=task ':compos-pdf:convertXmlValueResourcesForAndroidMain'
-   copyAndroidMainJniLibsProjectOnly=task ':compos-pdf:copyAndroidMainJniLibsProjectOnly'
-   copyNonXmlValueResourcesForAndroidMain=task ':compos-pdf:copyNonXmlValueResourcesForAndroidMain'
-   extractAndroidMainAnnotations=task ':compos-pdf:extractAndroidMainAnnotations'
-   generateActualResourceCollectorsForAndroidMain=task ':compos-pdf:generateActualResourceCollectorsForAndroidMain'
-   generateAndroidMainEmptyResourceFiles=task ':compos-pdf:generateAndroidMainEmptyResourceFiles'
-   generateMetadataFileForAndroidPublication=task ':compos-pdf:generateMetadataFileForAndroidPublication'
-   generatePomFileForAndroidPublication=task ':compos-pdf:generatePomFileForAndroidPublication'
-   generateResourceAccessorsForAndroidMain=task ':compos-pdf:generateResourceAccessorsForAndroidMain'
-   mergeAndroidMainConsumerProguardFiles=task ':compos-pdf:mergeAndroidMainConsumerProguardFiles'
-   mergeAndroidMainGeneratedProguardFiles=task ':compos-pdf:mergeAndroidMainGeneratedProguardFiles'
-   mergeAndroidMainJavaResource=task ':compos-pdf:mergeAndroidMainJavaResource'
-   mergeAndroidMainJniLibFolders=task ':compos-pdf:mergeAndroidMainJniLibFolders'
-   mergeAndroidMainNativeLibs=task ':compos-pdf:mergeAndroidMainNativeLibs'
-   preAndroidMainBuild=task ':compos-pdf:preAndroidMainBuild'
-   prepareAndroidMainArtProfile=task ':compos-pdf:prepareAndroidMainArtProfile'
-   prepareComposeResourcesTaskForAndroidMain=task ':compos-pdf:prepareComposeResourcesTaskForAndroidMain'
-   printAndroidDsl=task ':compos-pdf:printAndroidDsl'
-   processAndroidMainManifest=task ':compos-pdf:processAndroidMainManifest'
-   publishAndroidPublicationToMavenLocal=task ':compos-pdf:publishAndroidPublicationToMavenLocal'
-   syncAndroidMainLibJars=task ':compos-pdf:syncAndroidMainLibJars'
-   writeAndroidMainAarMetadata=task ':compos-pdf:writeAndroidMainAarMetadata'
+* Where:
+Build file '/home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts' line: 103
 
-> Task :compos-pdf:kmpPartiallyResolvedDependenciesChecker
-> Task :compos-pdf:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :compos-pdf:generateComposeResClass SKIPPED
-> Task :compos-pdf:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :compos-pdf:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
-> Task :sample:checkJvmMainComposeLibrariesCompatibility
-> Task :sample:kmpPartiallyResolvedDependenciesChecker
-> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
-> Task :sample:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForJvmMain SKIPPED
-> Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :sample:generateComposeResClass SKIPPED
-> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :compos-pdf:transformCommonMainDependenciesMetadata
-> Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
-> Task :compos-pdf:generateProjectStructureMetadata
-> Task :compos-pdf:metadataCommonMainProcessResources NO-SOURCE
-> Task :compos-pdf:metadataCommonMainClasses UP-TO-DATE
-> Task :compos-pdf:allMetadataJar
-> Task :compos-pdf:androidPreBuild UP-TO-DATE
-> Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
-> Task :compos-pdf:checkAndroidMainAarMetadata FAILED
-> Task :compos-pdf:mergeAndroidMainJniLibFolders
-> Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
-> Task :compos-pdf:extractAndroidMainAnnotations
-> Task :compos-pdf:generateAndroidMainEmptyResourceFiles
-> Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
-> Task :compos-pdf:prepareAndroidMainArtProfile
-> Task :compos-pdf:prepareLintJarForPublish
-> Task :compos-pdf:writeAndroidMainAarMetadata
-> Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
-> Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :compos-pdf:processAndroidMainManifest
-> Task :compos-pdf:assembleJvmMainResources
-> Task :compos-pdf:jvmProcessResources
-> Task :compos-pdf:processJvmMainResources SKIPPED
-> Task :compos-pdf:checkJvmTestComposeLibrariesCompatibility
-> Task :compos-pdf:convertXmlValueResourcesForCommonTest NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForCommonTest NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForCommonTest NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForCommonTest SKIPPED
-> Task :compos-pdf:convertXmlValueResourcesForJvmTest NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForJvmTest NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForJvmTest NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForJvmTest SKIPPED
-> Task :compos-pdf:assembleJvmTestResources
-> Task :compos-pdf:jvmTestProcessResources
-> Task :compos-pdf:processJvmTestResources SKIPPED
-> Task :compos-pdf:androidSourcesJar
-> Task :compos-pdf:generatePomFileForAndroidPublication
-> Task :compos-pdf:jvmSourcesJar
-> Task :compos-pdf:generatePomFileForJvmPublication
-> Task :compos-pdf:buildKotlinToolingMetadata
-> Task :compos-pdf:sourcesJar
-> Task :compos-pdf:generateMetadataFileForKotlinMultiplatformPublication
-> Task :compos-pdf:generatePomFileForKotlinMultiplatformPublication
-> Task :compos-pdf:publishKotlinMultiplatformPublicationToMavenLocal
-
-> Task :compos-pdf:compileAndroidMain
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
-
-> Task :compos-pdf:compileKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
-
-> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
-> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
-> Task :compos-pdf:compressAndroidMainJavaRes
-> Task :compos-pdf:mergeAndroidMainJavaResource
-> Task :compos-pdf:syncAndroidMainLibJars
-> Task :compos-pdf:compileJvmMainJava NO-SOURCE
-> Task :compos-pdf:jvmMainClasses
-> Task :compos-pdf:jvmJar
-> Task :compos-pdf:generateMetadataFileForJvmPublication
-> Task :compos-pdf:publishJvmPublicationToMavenLocal
-> Task :sample:compileKotlinJvm
-
-> Task :compos-pdf:compileTestKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:66:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:91:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:115:43 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:154:49 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:191:46 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:57:28 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:64:31 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:73:29 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-
-> Task :compos-pdf:compileJvmTestJava NO-SOURCE
-> Task :compos-pdf:jvmTestClasses
-
-> Task :compos-pdf:jvmTest
-
-PdfExportTest[jvm] > lazyListIsPagedByScrollingThroughIt[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-PdfExportTest[jvm] > pageDecoratorDrawsPageNumbers[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-PdfExportTest[jvm] > explicitPageBreakStartsANewPage[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-PdfExportTest[jvm] > tallCompositionIsSplitIntoPages[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-PdfFileAssemblerTest[jvm] > storesTheImageStreamWithItsLength[jvm] FAILED
-    java.lang.AssertionError at PdfFileAssemblerTest.kt:104
-
-PdfPageSizeTest[jvm] > customSizesCanBeCreatedFromWithDifferentUnits[jvm] FAILED
-    java.lang.AssertionError at PdfPageSizeTest.kt:65
-
-ExamplePdfTest[jvm] > invoiceExample[jvm] FAILED
-    java.lang.AssertionError at ExamplePdfTest.kt:149
-        Caused by: java.lang.AssertionError at ExamplePdfTest.kt:149
-            Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-                Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-ExamplePdfTest[jvm] > lazyListExample[jvm] FAILED
-    java.lang.IllegalStateException at InlineClassHelper.kt:26
-        Caused by: java.lang.IllegalStateException at InlineClassHelper.kt:26
-
-ExamplePdfTest[jvm] > longReportExample[jvm] FAILED
-    java.lang.AssertionError at ExamplePdfTest.kt:149
-        Caused by: java.lang.AssertionError at ExamplePdfTest.kt:149
-            Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-                Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-32 tests completed, 9 failed
-
-> Task :compos-pdf:jvmTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211516684.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
-
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
 * What went wrong:
-Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
-> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
-   > 4 issues were found when checking AAR metadata:
-     
-       1.  Dependency 'androidx.compose.animation:animation-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37.1 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-37.0.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37.1, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       2.  Dependency 'androidx.compose.foundation:foundation-layout-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37.1 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-37.0.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37.1, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       3.  Dependency 'androidx.compose.foundation:foundation-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37.1 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-37.0.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37.1, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       4.  Dependency 'androidx.compose.ui:ui-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37.1 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-37.0.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37.1, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
+Script compilation errors:
+
+  Line 103:         java.io.File(target, "aar-metadata.properties").writeText(
+                         ^ Unresolved reference 'io' on receiver of type 'JavaPluginExtension'.
+
+  Line 146:             runCatching {
+                        ^ Cannot infer type for type parameter 'R'. Specify it explicitly.
+
+  Line 147:                 java.util.zip.ZipFile(jar).use { zip ->
+                                 ^ Unresolved reference 'util' on receiver of type 'JavaPluginExtension'.
+
+  Line 147:                 java.util.zip.ZipFile(jar).use { zip ->
+                                          ^ Unresolved reference 'ZipFile'.
+
+  Line 147:                 java.util.zip.ZipFile(jar).use { zip ->
+                                                       ^ Cannot infer type for type parameter 'T'. Specify it explicitly.
+
+  Line 147:                 java.util.zip.ZipFile(jar).use { zip ->
+                                                       ^ Cannot infer type for type parameter 'R'. Specify it explicitly.
+
+  Line 147:                 java.util.zip.ZipFile(jar).use { zip ->
+                                                             ^ Cannot infer type for type parameter 'T'. Specify it explicitly.
+
+  Line 148:                     zip.entries().asSequence()
+                                    ^ Unresolved reference 'entries'.
+
+  Line 149:                         .filter { it.name.endsWith(".class") && !it.name.contains("$") }
+                                              ^ Unresolved reference 'it'.
+
+  Line 149:                         .filter { it.name.endsWith(".class") && !it.name.contains("$") }
+                                                                             ^ Unresolved reference 'it'.
+
+  Line 150:                         .forEach { entry ->
+                                               ^ Cannot infer type for value parameter 'entry'. Specify it explicitly.
+
+  Line 151:                             val bytes = zip.getInputStream(entry).readBytes()
+                                                        ^ Unresolved reference 'getInputStream'.
+
+  Line 154:                                 println("AGP: compileSdkMinor referenced by ${jar.name} -> ${entry.name}")
+                                                                                                               ^ Unresolved reference 'name'.
+
+13 errors
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
-==============================================================================
 
-2: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':compos-pdf:jvmTest'.
-> There were failing tests. See the report at: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build/reports/tests/jvmTest/index.html
-
-* Try:
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-==============================================================================
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 1m 26s
-44 actionable tasks: 44 executed
+BUILD FAILED in 38s
