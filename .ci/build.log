@@ -12,8 +12,8 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
+> Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
@@ -121,10 +121,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 > Task :compos-pdf:compileJvmTestJava NO-SOURCE
 > Task :compos-pdf:jvmTestClasses
 > Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798220637537.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798220822491.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 59s
+BUILD SUCCESSFUL in 1m 1s
 46 actionable tasks: 43 executed, 3 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
