@@ -62,10 +62,27 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :compos-pdf:ensureAarMetadata
+> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
+> Task :compos-pdf:extractAndroidMainAnnotations
+> Task :compos-pdf:generateAndroidMainEmptyResourceFiles
+> Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :compos-pdf:prepareAndroidMainArtProfile
+> Task :compos-pdf:prepareLintJarForPublish
+> Task :compos-pdf:writeAndroidMainAarMetadata
+> Task :compos-pdf:processAndroidMainManifest
+> Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
+> Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
+> Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
+> Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
 > Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
@@ -78,23 +95,6 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
 > Task :sample:generateComposeResClass SKIPPED
 > Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :compos-pdf:extractAndroidMainAnnotations
-> Task :compos-pdf:generateAndroidMainEmptyResourceFiles
-> Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
-> Task :compos-pdf:prepareAndroidMainArtProfile
-> Task :compos-pdf:prepareLintJarForPublish
-> Task :compos-pdf:writeAndroidMainAarMetadata
-> Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
-> Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
-> Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :compos-pdf:processAndroidMainManifest
 > Task :compos-pdf:assembleJvmMainResources
 > Task :compos-pdf:jvmProcessResources
 > Task :compos-pdf:processJvmMainResources SKIPPED
@@ -123,11 +123,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:compileAndroidMain
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
-> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
-
 > Task :compos-pdf:compileKotlinJvm
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
+> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
 > Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
@@ -161,47 +160,21 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 > Task :compos-pdf:jvmTest
 
 PdfExportTest[jvm] > lazyListIsPagedByScrollingThroughIt[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-PdfExportTest[jvm] > pageDecoratorDrawsPageNumbers[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
+    java.lang.AssertionError at Assert.java:89
+        Caused by: java.lang.AssertionError at PdfExportTest.kt:154
 
 PdfExportTest[jvm] > explicitPageBreakStartsANewPage[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
+    java.lang.AssertionError at Assert.java:89
+        Caused by: java.lang.AssertionError at PdfExportTest.kt:91
 
 PdfExportTest[jvm] > tallCompositionIsSplitIntoPages[jvm] FAILED
-    io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-        Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
+    java.lang.AssertionError at PdfExportTest.kt:268
+        Caused by: java.lang.AssertionError at PdfExportTest.kt:268
 
-PdfFileAssemblerTest[jvm] > storesTheImageStreamWithItsLength[jvm] FAILED
-    java.lang.AssertionError at PdfFileAssemblerTest.kt:104
-
-PdfPageSizeTest[jvm] > customSizesCanBeCreatedFromWithDifferentUnits[jvm] FAILED
-    java.lang.AssertionError at PdfPageSizeTest.kt:65
-
-ExamplePdfTest[jvm] > invoiceExample[jvm] FAILED
-    java.lang.AssertionError at ExamplePdfTest.kt:149
-        Caused by: java.lang.AssertionError at ExamplePdfTest.kt:149
-            Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-                Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-ExamplePdfTest[jvm] > lazyListExample[jvm] FAILED
-    java.lang.IllegalStateException at InlineClassHelper.kt:26
-        Caused by: java.lang.IllegalStateException at InlineClassHelper.kt:26
-
-ExamplePdfTest[jvm] > longReportExample[jvm] FAILED
-    java.lang.AssertionError at ExamplePdfTest.kt:149
-        Caused by: java.lang.AssertionError at ExamplePdfTest.kt:149
-            Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-                Caused by: io.github.romankolov.composepdf.PdfCaptureException at PdfCapturePipeline.kt:44
-
-32 tests completed, 9 failed
+32 tests completed, 3 failed
 
 > Task :compos-pdf:jvmTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798211851933.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798212032879.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
@@ -214,5 +187,5 @@ Execution failed for task ':compos-pdf:jvmTest'.
 * Try:
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 1m 45s
+BUILD FAILED in 1m 12s
 46 actionable tasks: 46 executed
