@@ -24,8 +24,8 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :compos-pdf:ensureAarMetadata
+> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -55,17 +55,17 @@ Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to su
 > Task :compos-pdf:processAndroidMainManifest FROM-CACHE
 > Task :compos-pdf:compressAndroidMainJavaRes FROM-CACHE
 > Task :compos-pdf:writeAndroidMainAarMetadata
-> Task :compos-pdf:mergeAndroidMainJavaResource
 > Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
-> Task :compos-pdf:syncAndroidMainLibJars FROM-CACHE
-> Task :compos-pdf:bundleAndroidMainAar
-> Task :compos-pdf:assembleAndroidMain
 > Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
 > Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :compos-pdf:mergeAndroidMainJavaResource
 > Task :compos-pdf:compileKotlinJvm FROM-CACHE
+> Task :compos-pdf:syncAndroidMainLibJars FROM-CACHE
+> Task :compos-pdf:bundleAndroidMainAar
+> Task :compos-pdf:assembleAndroidMain
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:assembleJvmMainResources
 > Task :compos-pdf:jvmProcessResources
@@ -125,7 +125,7 @@ SampleCatalogTest[jvm] > explicitBreakSamplesComparePolicies[jvm] FAILED
 42 tests completed, 1 failed
 
 > Task :compos-pdf:jvmTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798217365673.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798217548216.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
@@ -138,5 +138,5 @@ Execution failed for task ':compos-pdf:jvmTest'.
 * Try:
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 35s
+BUILD FAILED in 30s
 46 actionable tasks: 39 executed, 7 from cache
