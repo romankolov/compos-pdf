@@ -62,8 +62,8 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
 > Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:ensureAarMetadata
 > Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
+> Task :compos-pdf:ensureAarMetadata
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -124,11 +124,11 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
 > Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 
 > Task :compos-pdf:compileKotlinJvm
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
 
-> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:compressAndroidMainJavaRes
 > Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:jvmMainClasses
@@ -159,36 +159,11 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/
 
 > Task :compos-pdf:compileJvmTestJava NO-SOURCE
 > Task :compos-pdf:jvmTestClasses
-
 > Task :compos-pdf:jvmTest
-
-PdfExportTest[jvm] > lazyListIsPagedByScrollingThroughIt[jvm] FAILED
-    java.lang.AssertionError at Assert.java:89
-        Caused by: java.lang.AssertionError at PdfExportTest.kt:154
-
-PdfExportTest[jvm] > explicitPageBreakStartsANewPage[jvm] FAILED
-    java.lang.AssertionError at PdfExportTest.kt:268
-        Caused by: java.lang.AssertionError at PdfExportTest.kt:268
-
-PdfExportTest[jvm] > tallCompositionIsSplitIntoPages[jvm] FAILED
-    java.lang.AssertionError at PdfExportTest.kt:268
-        Caused by: java.lang.AssertionError at PdfExportTest.kt:268
-
-34 tests completed, 3 failed
-
-> Task :compos-pdf:jvmTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798212656319.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798212859980.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compos-pdf:jvmTest'.
-> There were failing tests. See the report at: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build/reports/tests/jvmTest/index.html
-
-* Try:
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-
-BUILD FAILED in 1m 46s
+BUILD SUCCESSFUL in 1m 49s
 46 actionable tasks: 46 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
