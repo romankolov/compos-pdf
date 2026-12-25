@@ -11,18 +11,10 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:11
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:114:50: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
 w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:82:13 None of the following candidates is applicable:
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:82:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:83:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:89:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:107:17 None of the following candidates is applicable:
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:107:17 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:82:13 None of the following candidates is applicable:
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:82:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:83:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:89:13 No value passed for parameter 'block'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:107:17 None of the following candidates is applicable:
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:107:17 No value passed for parameter 'block'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70:9 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:123:5 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:70:9 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/CaptureSession.kt:123:5 Platform declaration clash: The following declarations have the same JVM signature (setCaptureActive(Z)V):
 FAILURE: Build completed with 2 failures.
 * What went wrong:
 * What went wrong:
