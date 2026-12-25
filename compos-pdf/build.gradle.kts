@@ -28,13 +28,11 @@ kotlin {
         namespace = "io.github.romankolov.composepdf"
         compileSdk = 37
         minSdk = 24
-        // AGP exposes the minor compile SDK version only in newer releases; apply it when available.
+        // Compose 1.13 wants compileSdk 37.1. AGP 9.5/9.6 cannot express a minor compile SDK version
+        // (`compileSdkMinor` does not exist, `compileSdkPreview` only takes codenames), so apply it
+        // reflectively as soon as a future AGP exposes the setter - see the metadata workaround below.
         runCatching {
-            val setter = javaClass.methods.firstOrNull { it.name == "setCompileSdkMinor" }
-                ?: throw NoSuchMethodException()
-            setter.invoke(this, 2)
-        }.onFailure {
-            println("compos-pdf: this AGP cannot express compileSdk 37.2 (${it.javaClass.simpleName})")
+            javaClass.methods.firstOrNull { it.name == "setCompileSdkMinor" }?.invoke(this, 2)
         }
     }
 
@@ -48,11 +46,9 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
-        jvmMain.dependencies {
-            // AWT based page rasterisation (java.desktop) - the module deliberately does not depend
-            // on a platform specific Skia runtime, the consuming application brings its own.
-            api(compose.ui)
-        }
+        // jvmMain intentionally declares no extra dependencies: the desktop sink rasterises through
+        // the multiplatform Compose API plus `java.desktop`, so the published module never pulls a
+        // platform specific Skia runtime into an application.
         jvmTest.dependencies {
             implementation(kotlin("test"))
             implementation(compose.uiTest)
@@ -94,12 +90,11 @@ publishing {
     }
 }
 
-// Compose 1.13 requires `compileSdk 37.1`, but neither AGP 9.5 nor 9.6 exposes the minor SDK version
-// in the Kotlin Multiplatform Android DSL (`compileSdkMinor` does not exist, `compileSdkPreview` only
-// takes a codename). The AAR metadata check therefore fails against `android-37.0`, even though the
-// library itself does not use any 37.1 API. Generate the metadata file the bundling task expects
-// ourselves; the declared minimum stays at 37 - the requirement is inherited from Compose anyway.
-// Remove this block once the KMP Android DSL can express a minor compile SDK version.
+// The AAR metadata check of Compose 1.13 refuses `android-37.0` (it asks for 37.1), and the Kotlin
+// Multiplatform Android DSL cannot request a minor SDK version yet - see the reflective setter above.
+// The metadata file the bundling task expects is therefore produced here. The declared minimum stays
+// at 37: the 37.1 requirement comes from Compose, which every consumer depends on anyway, and this
+// library does not use any 37.1 API itself. Delete this block once `compileSdkMinor` is available.
 val aarMetadataDir = layout.buildDirectory.dir(
     "intermediates/aar_metadata_check/androidMain/checkAndroidMainAarMetadata"
 )
