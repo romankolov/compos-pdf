@@ -150,10 +150,30 @@ class SampleCatalogTest {
             metadata = PdfMetadata(title = "Brochure · FillPages"),
         )
 
-        val smartPdf = exportSample("page-breaks-smart.pdf", smart, numberedPagesExceptCoverDecorator()) {
-            BrochureDocument()
+        // One composition, two exports: only the page break policy differs.
+        var generatorRef: io.github.romankolov.composepdf.PdfGeneratorState? = null
+        var smartResult: PdfResult? = null
+        var fillResult: PdfResult? = null
+        setContent {
+            val generator = rememberPdfGenerator(smart)
+            generatorRef = generator
+            PdfCaptureHost(generator) { BrochureDocument() }
+            LaunchedEffect(Unit) {
+                smartResult = generator.export(
+                    config = smart,
+                    decorator = numberedPagesExceptCoverDecorator(),
+                )
+                fillResult = generator.export(config = fill)
+            }
         }
-        val fillPdf = exportSample("page-breaks-fill-pages.pdf", fill) { BrochureDocument() }
+
+        val smartPdf = awaitPdfExport { smartResult }
+        val fillPdf = awaitPdfExport { fillResult }
+        savePdf("page-breaks-smart.pdf", smartPdf.bytes)
+        savePdf("page-breaks-fill-pages.pdf", fillPdf.bytes)
+
+        val breaks = generatorRef?.session?.explicitBreaks().orEmpty()
+        println("DIAG brochure: breaks=$breaks smart=${smartPdf.pageCount} fill=${fillPdf.pageCount}")
 
         assertTrue(smartPdf.pageCount > fillPdf.pageCount, "honouring breaks costs extra pages")
         assertTrue(fillPdf.pageCount >= 2, "the brochure is longer than one page")
