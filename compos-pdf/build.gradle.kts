@@ -27,7 +27,6 @@ kotlin {
     androidLibrary {
         namespace = "io.github.romankolov.composepdf"
         compileSdk = 37
-        compileSdkMinor = 2
         minSdk = 24
 
     }
@@ -89,25 +88,24 @@ publishing {
 // TEMPORARY diagnostics used by CI to discover the exact AGP Kotlin Multiplatform DSL.
 tasks.register("printAndroidDsl") {
     doLast {
-        println("== extension names ==")
-        extensions.names.sorted().forEach { println("  $it") }
-        val ext = extensions.findByName("androidLibrary") ?: extensions.findByName("android")
-        println("== $ext ==")
-        ext?.javaClass?.methods
-            ?.map { it.name }
-            ?.filter { it.contains("sdk", ignoreCase = true) || it.contains("min", ignoreCase = true) }
-            ?.distinct()
-            ?.sorted()
-            ?.forEach { println("  $it") }
-        println("== boolean options mentioning compile sdk ==")
-        runCatching {
-            val optionClass = Class.forName("com.android.build.gradle.options.BooleanOption")
-            optionClass.enumConstants?.forEach { option ->
-                val name = (option as Enum<*>).name
-                if (name.contains("COMPILE_SDK") || name.contains("AAR") || name.contains("METADATA")) {
-                    println("  $name")
-                }
-            }
-        }.onFailure { println("  unavailable: ${it.message}") }
+        println("== project extension schema ==")
+        project.extensions.extensionsSchema.elements.forEach { el ->
+            println("  ${el.name} : ${el.publicType}")
+        }
+        println("== sdk related members ==")
+        listOf("androidLibrary", "android", "kotlin").forEach { name ->
+            val ext = project.extensions.findByName(name) ?: return@forEach
+            println("-- $name -> ${ext.javaClass.name}")
+            ext.javaClass.methods
+                .map { it.name }
+                .filter { it.contains("sdk", true) || it.contains("compile", true) }
+                .distinct()
+                .sorted()
+                .forEach { println("   $it") }
+        }
+        println("== gradle properties mentioning sdk ==")
+        project.properties.keys.filter { it.contains("sdk", true) || it.contains("android", true) }
+            .sorted()
+            .forEach { println("   $it=${project.properties[it]}") }
     }
 }
