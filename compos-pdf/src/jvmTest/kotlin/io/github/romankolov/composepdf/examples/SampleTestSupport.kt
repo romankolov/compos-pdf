@@ -17,11 +17,10 @@ import io.github.romankolov.composepdf.PdfCaptureHost
 import io.github.romankolov.composepdf.PdfConfig
 import io.github.romankolov.composepdf.PdfPageDecorator
 import io.github.romankolov.composepdf.PdfResult
+import io.github.romankolov.composepdf.pageImages
 import io.github.romankolov.composepdf.rememberPdfGenerator
 import java.awt.image.BufferedImage
-import java.io.ByteArrayInputStream
 import java.io.File
-import javax.imageio.ImageIO
 
 /** Directory the CI publishes as build artifacts. */
 internal fun exampleOutputDir(): File = File("build/ci-out/examples").apply { mkdirs() }
@@ -82,49 +81,6 @@ internal fun savePdf(fileName: String, bytes: ByteArray): File {
  * Extracts the page images of a PDF written by the desktop sink. Every page is embedded as a
  * `/DCTDecode` (JPEG) stream, so `ImageIO` can read it without a PDF parser.
  */
-internal fun pageImages(pdf: ByteArray): List<BufferedImage> {
-    val images = ArrayList<BufferedImage>()
-    var cursor = 0
-    while (true) {
-        val dictionary = pdf.indexOfText("/Filter /DCTDecode /Length ", cursor)
-        if (dictionary < 0) break
-        val lengthStart = dictionary + "/Filter /DCTDecode /Length ".length
-        val lengthEnd = pdf.indexOfByte(' '.code.toByte(), lengthStart)
-        val length = pdf.decodeToString(lengthStart, lengthEnd).toInt()
-        val streamStart = pdf.indexOfText("stream\n", lengthStart) + "stream\n".length
-        images += requireNotNull(ImageIO.read(ByteArrayInputStream(pdf, streamStart, length))) {
-            "page ${images.size + 1} is not a readable JPEG"
-        }
-        cursor = streamStart + length
-    }
-    return images
-}
-
-private fun ByteArray.indexOfByte(value: Byte, from: Int): Int {
-    for (index in from until size) {
-        if (this[index] == value) return index
-    }
-    return -1
-}
-
-private fun ByteArray.indexOfText(text: String, from: Int): Int {
-    val needle = text.encodeToByteArray()
-    if (needle.isEmpty()) return from
-    var index = from
-    while (index <= size - needle.size) {
-        var matched = true
-        for (offset in needle.indices) {
-            if (this[index + offset] != needle[offset]) {
-                matched = false
-                break
-            }
-        }
-        if (matched) return index
-        index++
-    }
-    return -1
-}
-
 /** Number of pixels in [this] equal to [color] (alpha ignored), used for content assertions. */
 internal fun BufferedImage.countPixels(color: Int): Int {
     val target = color and 0xFFFFFF

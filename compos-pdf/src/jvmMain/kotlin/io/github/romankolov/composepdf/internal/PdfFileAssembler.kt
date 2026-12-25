@@ -28,21 +28,29 @@ internal class PdfFileAssembler(private val metadata: PdfMetadata) {
         val heightPt: Float,
         val pixelWidth: Int,
         val pixelHeight: Int,
-        val jpeg: ByteArray,
+        val image: ByteArray,
+        val filter: String,
     )
 
     private val pages = ArrayList<PageImage>()
 
     val pageCount: Int get() = pages.size
 
+    /**
+     * Appends a page whose single content stream paints [image] over the whole media box.
+     *
+     * [filter] is the PDF image filter (`DCTDecode` for JPEG bytes, `FlateDecode` for raw zlib
+     * compressed RGB scanlines).
+     */
     fun addPage(
         widthPt: Float,
         heightPt: Float,
         pixelWidth: Int,
         pixelHeight: Int,
-        jpeg: ByteArray,
+        image: ByteArray,
+        filter: String = "DCTDecode",
     ) {
-        pages += PageImage(widthPt, heightPt, pixelWidth, pixelHeight, jpeg)
+        pages += PageImage(widthPt, heightPt, pixelWidth, pixelHeight, image, filter)
     }
 
     fun build(): ByteArray {
@@ -110,9 +118,9 @@ internal class PdfFileAssembler(private val metadata: PdfMetadata) {
                 "<< /Type /XObject /Subtype /Image " +
                     "/Width ${page.pixelWidth} /Height ${page.pixelHeight} " +
                     "/ColorSpace /DeviceRGB /BitsPerComponent 8 " +
-                    "/Filter /DCTDecode /Length ${page.jpeg.size} >>\nstream\n"
+                    "/Filter /${page.filter} /Length ${page.image.size} >>\nstream\n"
             )
-            out.write(page.jpeg)
+            out.write(page.image)
             write("\nendstream\n")
             endObject()
         }

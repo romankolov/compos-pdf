@@ -11,8 +11,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.toAwtImage
+import io.github.romankolov.composepdf.PdfImageFormat
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
+import java.util.zip.Deflater
 import javax.imageio.IIOImage
 import javax.imageio.ImageIO
 import javax.imageio.ImageWriteParam
@@ -63,13 +65,28 @@ internal class DesktopPdfPageSink(private val doc: ResolvedDocument) : PdfPageSi
         page = null
         val pixelWidth = pixelWidth(pageWidthPt)
         val pixelHeight = pixelHeight(pageHeightPt)
-        assembler.addPage(
-            widthPt = pageWidthPt,
-            heightPt = pageHeightPt,
-            pixelWidth = pixelWidth,
-            pixelHeight = pixelHeight,
-            jpeg = bitmap.encodeJpeg(doc.config.jpegQuality),
-        )
+        val rgb = bitmap.toRgbImage()
+        when (doc.config.imageFormat) {
+            // Lossless: raw RGB scanlines compressed with zlib, the closest a rasterised page gets to
+            // vector output (no ringing around glyphs, exact flat colours).
+            PdfImageFormat.Png -> assembler.addPage(
+                widthPt = pageWidthPt,
+                heightPt = pageHeightPt,
+                pixelWidth = pixelWidth,
+                pixelHeight = pixelHeight,
+                image = rgb.flateCompress(),
+                filter = "FlateDecode",
+            )
+
+            PdfImageFormat.Jpeg -> assembler.addPage(
+                widthPt = pageWidthPt,
+                heightPt = pageHeightPt,
+                pixelWidth = pixelWidth,
+                pixelHeight = pixelHeight,
+                image = rgb.encodeJpeg(doc.config.jpegQuality),
+                filter = "DCTDecode",
+            )
+        }
     }
 
     override fun finish(): ByteArray {
@@ -84,11 +101,8 @@ internal class DesktopPdfPageSink(private val doc: ResolvedDocument) : PdfPageSi
         (heightPt * doc.renderScale).roundToInt().coerceAtLeast(1)
 }
 
-/**
- * Encodes [this] as a baseline JPEG. The raw bitmap is drawn onto an opaque `TYPE_INT_RGB` image
- * first: the JPEG writer of `javax.imageio` rejects alpha channels.
- */
-private fun ImageBitmap.encodeJpeg(quality: Int): ByteArray {
+/** Draws [this] onto an opaque RGB image, because neither JPEG nor `DeviceRGB` PDF images carry alpha. */
+private fun ImageBitmap.toRgbImage(): BufferedImage {
     val source = toAwtImage()
     val rgb = BufferedImage(source.width, source.height, BufferedImage.TYPE_INT_RGB)
     val graphics = rgb.createGraphics()
@@ -99,7 +113,43 @@ private fun ImageBitmap.encodeJpeg(quality: Int): ByteArray {
     } finally {
         graphics.dispose()
     }
+    return rgb
+}
 
+/**
+ * Packs the pixels of [this] as 8 bit `DeviceRGB` scanlines and compresses them with zlib, which is
+ * exactly what a `/FlateDecode` PDF image expects (no PNG container, no filter/colour type bytes).
+ */
+private fun BufferedImage.flateCompress(): ByteArray {
+    val pixels = IntArray(width * height)
+    getRGB(0, 0, width, height, pixels, 0, width)
+    val raw = ByteArray(pixels.size * 3)
+    var index = 0
+    for (pixel in pixels) {
+        raw[index++] = (pixel shr 16 and 0xFF).toByte()
+        raw[index++] = (pixel shr 8 and 0xFF).toByte()
+        raw[index++] = (pixel and 0xFF).toByte()
+    }
+
+    val deflater = Deflater(Deflater.BEST_COMPRESSION)
+    try {
+        deflater.setInput(raw)
+        deflater.finish()
+        val output = ByteArrayOutputStream(raw.size / 3)
+        val buffer = ByteArray(64 * 1024)
+        while (!deflater.finished()) {
+            val written = deflater.deflate(buffer)
+            output.write(buffer, 0, written)
+        }
+        return output.toByteArray()
+    } finally {
+        deflater.end()
+    }
+}
+
+/** Encodes [this] as a baseline JPEG. */
+private fun BufferedImage.encodeJpeg(quality: Int): ByteArray {
+    val rgb = this
     val writer = requireNotNull(ImageIO.getImageWritersByFormatName("jpeg").takeIf { it.hasNext() }?.next()) {
         "No JPEG encoder is available in this Java runtime"
     }

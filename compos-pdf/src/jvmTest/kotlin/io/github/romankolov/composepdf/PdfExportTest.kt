@@ -220,10 +220,7 @@ class PdfExportTest {
         return assertNotNull(resultProvider())
     }
 
-    private fun decodePages(pdf: ByteArray): List<BufferedImage> =
-        extractJpegs(pdf).map { bytes ->
-            assertNotNull(ImageIO.read(ByteArrayInputStream(bytes)), "could not decode page image")
-        }
+    private fun decodePages(pdf: ByteArray): List<BufferedImage> = pageImages(pdf)
 
     private fun extractJpegs(pdf: ByteArray): List<ByteArray> {
         val text = String(pdf, Charsets.ISO_8859_1)

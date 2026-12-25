@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import io.github.romankolov.composepdf.PageBreakPolicy
 import io.github.romankolov.composepdf.PdfCaptureHost
 import io.github.romankolov.composepdf.PdfConfig
+import io.github.romankolov.composepdf.PdfImageFormat
 import io.github.romankolov.composepdf.PdfMetadata
 import io.github.romankolov.composepdf.PdfMargins
 import io.github.romankolov.composepdf.PdfOrientation
@@ -132,6 +133,54 @@ class SampleCatalogTest {
         val page = pageImages(pdf.bytes).first()
         assertEquals(pixels(config.pageSize.widthPt, 300), page.width, "renderDpi drives the raster size")
         assertEquals(pixels(config.pageSize.heightPt, 300), page.height)
+    }
+
+    @Test
+    fun losslessFormatSampleKeepsColoursExact() = runSampleTest {
+        val base = PdfConfig(
+            pageSize = PdfPageSize.A4,
+            renderDpi = 150,
+            metadata = PdfMetadata(title = "Format showcase"),
+        )
+
+        // Same document, two page encodings: lossless FlateDecode (default) and JPEG.
+        var lossless: PdfResult? = null
+        var jpeg: PdfResult? = null
+        setContent {
+            val generator = rememberPdfGenerator(base)
+            PdfCaptureHost(generator) { MenuDocument() }
+            LaunchedEffect(Unit) {
+                lossless = generator.export(config = base)
+                jpeg = generator.export(config = base.copy(imageFormat = PdfImageFormat.Jpeg))
+            }
+        }
+        val losslessPdf = awaitPdfExport { lossless }
+        val jpegPdf = awaitPdfExport { jpeg }
+        savePdf("format-lossless.pdf", losslessPdf.bytes)
+        savePdf("format-jpeg.pdf", jpegPdf.bytes)
+
+        assertTrue(
+            losslessPdf.bytes.decodeToString().contains("/Filter /FlateDecode"),
+            "the default format stores lossless FlateDecode page images",
+        )
+        assertTrue(
+            jpegPdf.bytes.decodeToString().contains("/Filter /DCTDecode"),
+            "the JPEG format stores DCTDecode page images",
+        )
+
+        val losslessPage = pageImages(losslessPdf.bytes).first()
+        val jpegPage = pageImages(jpegPdf.bytes).first()
+        assertEquals(losslessPage.width, jpegPage.width, "both formats rasterise at the same size")
+
+        // The accent colour of MenuDocument (0xFF2563EB) is reproduced exactly: JPEG always drifts a
+        // little, FlateDecode never does. This is the meaningful difference for text and line art.
+        val exact = losslessPage.countPixelsNear(0xFF2563EB, tolerance = 0)
+        assertTrue(exact > 500, "the accent bars survive losslessly, found $exact exact pixels")
+        assertEquals(
+            exact,
+            losslessPage.countPixelsNear(0xFF2563EB, tolerance = 8),
+            "no pixel of the accent colour drifted",
+        )
     }
 
     // ---- pagination -------------------------------------------------------------
