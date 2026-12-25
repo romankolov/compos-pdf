@@ -111,11 +111,13 @@ class PaginationTest {
             explicitBreaksPx = listOf(40f, 70f, 130f, 260f),
         )
 
-        // Every marker ends the page it appears on (all of them fill more than the 15 % minimum),
+        // Every marker ends the page it appears on (all of them fill more than the 15% minimum),
         // so a document with `PdfPageBreak()` after each section gets one page per section.
-        assertEquals(listOf(0f, 40f, 70f, 130f, 230f, 330f), slices.map { it.offsetPx })
+        // 40 and 70 share page 1, 70 and 130 share page 2, 260 lands on page 5 - the earliest
+        // marker wins and the page ends there; 230 and 360 are natural breaks.
+        assertEquals(listOf(0f, 40f, 70f, 130f, 230f, 260f, 360f), slices.map { it.offsetPx })
         assertTrue(slices.all { it.heightPx <= pageHeight + 0.001f })
-        assertEquals(listOf(40f, 30f, 60f, 100f, 100f, 70f), slices.map { it.heightPx })
+        assertEquals(listOf(40f, 30f, 60f, 100f, 30f, 100f, 40f), slices.map { it.heightPx })
     }
 
     @Test
