@@ -26,7 +26,9 @@ kotlin {
 
     androidLibrary {
         namespace = "io.github.romankolov.composepdf"
-        compileSdk = 37
+        // Compose 1.13 requires compileSdk 37.1+; the minor version is expressed as a preview SDK
+        // because the Kotlin Multiplatform Android DSL only exposes `compileSdkPreview` for it.
+        compileSdkPreview = "37.2"
         minSdk = 24
         println("ANDROID_DSL_MEMBERS: " + this.javaClass.methods.map { it.name }.distinct().sorted().joinToString(","))
 
@@ -54,10 +56,6 @@ kotlin {
         }
     }
 }
-
-// Compose 1.13 asks for compileSdk 37.1 while the KMP Android DSL of AGP 9.5 only exposes major
-// versions. The check is therefore evaluated against the installed platform below.
-tasks.matching { it.name.endsWith("AarMetadata") }.configureEach { enabled = false }
 
 publishing {
     publications {

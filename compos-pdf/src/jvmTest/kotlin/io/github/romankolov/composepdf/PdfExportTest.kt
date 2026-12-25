@@ -211,13 +211,14 @@ class PdfExportTest {
         }
     }
 
-    private fun awaitExport(resultProvider: () -> PdfResult?): PdfResult.Success =
-        awaitResult(resultProvider).getOrThrow()
+    private fun androidx.compose.ui.test.ComposeUiTest.awaitExport(
+        resultProvider: () -> PdfResult?,
+    ): PdfResult.Success = awaitResult(resultProvider = resultProvider).getOrThrow()
 
     /** Advances frames and forces renders until the export coroutine produced a result. */
     private fun androidx.compose.ui.test.ComposeUiTest.awaitResult(
-        resultProvider: () -> PdfResult?,
         timeoutMillis: Long = 60_000,
+        resultProvider: () -> PdfResult?,
     ): PdfResult {
         val deadline = System.currentTimeMillis() + timeoutMillis
         while (resultProvider() == null) {

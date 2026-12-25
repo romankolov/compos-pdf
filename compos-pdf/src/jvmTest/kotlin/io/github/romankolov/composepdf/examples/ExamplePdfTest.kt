@@ -134,9 +134,9 @@ class ExamplePdfTest {
         return pdf
     }
 
-    private fun awaitExport(
-        resultProvider: () -> PdfResult?,
+    private fun androidx.compose.ui.test.ComposeUiTest.awaitExport(
         timeoutMillis: Long = 120_000,
+        resultProvider: () -> PdfResult?,
     ): PdfResult.Success {
         val deadline = System.currentTimeMillis() + timeoutMillis
         while (resultProvider() == null) {
