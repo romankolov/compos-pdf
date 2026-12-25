@@ -1,5 +1,26 @@
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:30:9: Unresolved reference 'compileSdkMinor'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:93:20: Unresolved reference 'names' on receiver of type 'ExtensionContainer'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:93:57: Unresolved reference 'it'.
-FAILURE: Build failed with an exception.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:27:5: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:36:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:37:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:38:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:45:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:49:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:50:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:51:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:107:17: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:109:50: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:79:13 Unresolved reference 'scale'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:80:13 Unresolved reference 'clipRect'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:86:13 Unresolved reference 'translate'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:104:17 Unresolved reference 'scale'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:79:13 Unresolved reference 'scale'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:80:13 Unresolved reference 'clipRect'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:86:13 Unresolved reference 'translate'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:104:17 Unresolved reference 'scale'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmMain/kotlin/io/github/romankolov/composepdf/internal/DesktopPdfPageSink.kt:39:42 Argument type mismatch: actual type is 'Canvas', but 'ImageBitmap' was expected.
+FAILURE: Build completed with 3 failures.
+* What went wrong:
+* What went wrong:
 * What went wrong:
