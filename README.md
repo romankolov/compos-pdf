@@ -366,6 +366,10 @@ branch — see [.ci/README.txt](.ci/README.txt) for that read-back channel.
   the export fails with a `PdfCaptureException`.
 - **Desktop output is raster**. Vector output on the JVM needs a Skia display-list → PDF backend,
   which the current Compose desktop renderer does not expose.
+- The **Android sink is compile-verified, not runtime-tested**: CI has no emulator, so
+  `AndroidPdfPageSink` (the `PdfDocument` / vector path) is only exercised by the compiler. Everything
+  the pipeline shares — capture protocol, paginator, renderer, decorations — is covered by the JVM
+  end-to-end tests.
 - The Android target needs `compileSdk 37`. The Kotlin Multiplatform Android DSL cannot express the
   minor version that Compose 1.13 asks for (37.1); the build works around it by generating the AAR
   metadata file itself (see `compos-pdf/build.gradle.kts`).
