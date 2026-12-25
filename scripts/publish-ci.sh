@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Publishes CI output (logs, reports, artifacts) to the orphan branch `ci-logs`
-# so build results can be inspected without GitHub Actions log access.
+# Publishes build reports (logs, test summaries, generated files) back into the repository so that
+# they can be inspected without access to the GitHub Actions log API.
+#
+# Reports are committed to the `.ci/` directory of the current branch with a `[skip ci]` marker.
 #
 # Usage: publish-ci.sh <file-or-dir> [more...]
 set -uo pipefail
@@ -10,37 +12,47 @@ if [ "$#" -eq 0 ]; then echo "nothing to publish"; exit 0; fi
 : "${GITHUB_TOKEN:?GITHUB_TOKEN required}"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY required}"
 
-# Resolve inputs to absolute paths before we change directory.
-resolved=()
+branch="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-}}"
+if [ -z "$branch" ]; then
+  echo "publish-ci: not a branch build, skipping"
+  exit 0
+fi
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root" || exit 1
+
+mkdir -p .ci
 for item in "$@"; do
-  if [ -e "$item" ]; then
-    resolved+=("$(cd "$(dirname "$item")" && pwd)/$(basename "$item")")
+  if [ -d "$item" ]; then
+    cp -a "$item"/. .ci/ 2>/dev/null
+  elif [ -f "$item" ]; then
+    cp -a "$item" .ci/
   else
     echo "publish-ci: skipping missing input: $item"
   fi
 done
 
-work=$(mktemp -d)
-cd "$work" || exit 1
-git init -q .
+printf 'updated: %s\nrun: %s\nsha: %s\nbranch: %s\n' \
+  "$(date -u +%FT%TZ)" "${GITHUB_RUN_NUMBER:-?}" "${GITHUB_SHA:-?}" "$branch" > .ci/README.txt
+
 git config user.email "ci@compos-pdf.invalid"
 git config user.name "compos-pdf CI"
-git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+git add -A .ci
+if git diff --cached --quiet; then
+  echo "publish-ci: nothing changed"
+  exit 0
+fi
+git commit -q -m "ci: build report ${GITHUB_RUN_NUMBER:-?} [skip ci]"
 
-# Keep artifacts published by earlier runs.
-git fetch -q origin ci-logs 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null
-mkdir -p ci
-
-for item in "${resolved[@]}"; do
-  if [ -d "$item" ]; then
-    cp -a "$item"/. ci/ 2>/dev/null
-  else
-    cp -a "$item" ci/
+for attempt in 1 2 3; do
+  if git push origin "HEAD:refs/heads/$branch"; then
+    echo "publish-ci: pushed report to $branch"
+    exit 0
   fi
+  echo "publish-ci: push failed (attempt $attempt), rebasing"
+  git fetch origin "$branch" && git rebase "origin/$branch" || git rebase --abort
+  sleep 2
 done
 
-printf 'updated: %s\nrun: %s\nsha: %s\n' "$(date -u +%FT%TZ)" "${GITHUB_RUN_NUMBER:-?}" "${GITHUB_SHA:-?}" > ci/README.txt
-
-git add -A ci
-git commit -q -m "ci: publish run ${GITHUB_RUN_NUMBER:-?} (${GITHUB_SHA:-?})" || { echo "nothing new"; exit 0; }
-git push --force origin HEAD:ci-logs && echo "published to ci-logs"
+echo "publish-ci: could not publish report"
+exit 0

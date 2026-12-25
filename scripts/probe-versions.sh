@@ -36,3 +36,15 @@ curl -s "$M/org/jetbrains/kotlinx/kotlinx-coroutines-core/maven-metadata.xml" | 
 
 sec "toolchain"
 java -version 2>&1; ls "$ANDROID_HOME/platforms" 2>/dev/null; ls "$ANDROID_HOME/build-tools" 2>/dev/null
+
+sec "AGP kmp-library plugin marker"
+curl -s "$G/com/android/kotlin/multiplatform/library/com.android.kotlin.multiplatform.library.gradle.plugin/maven-metadata.xml" | tailv 6
+
+sec "compose 1.13.0 runtime pom (kotlin requirement)"
+curl -s "$M/org/jetbrains/compose/runtime/runtime/1.13.0/runtime-1.13.0.pom" | grep -E 'artifactId|version' | head -12
+
+sec "kotlin 2.4.20 exists?"
+curl -s -o /dev/null -w '%{http_code}\n' "$M/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom"
+
+sec "compose 1.13.0 plugin marker"
+curl -s -o /dev/null -w '%{http_code}\n' "https://plugins.gradle.org/m2/org/jetbrains/compose/org.jetbrains.compose.gradle.plugin/1.13.0/org.jetbrains.compose.gradle.plugin-1.13.0.pom"
