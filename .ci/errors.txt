@@ -1,49 +1,6 @@
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:62:20 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:63:25 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:63:38 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:103:23 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:104:27 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:64 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:105:71 Argument type mismatch: actual type is 'String', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:72 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:106:79 Argument type mismatch: actual type is 'String', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:107:32 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:107:48 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:133:20 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:65 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:134:72 Argument type mismatch: actual type is 'String', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:135:66 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:171:28 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:172:24 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:35 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:51 Unresolved reference 'width'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:173:58 Argument type mismatch: actual type is 'String', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:177:50 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:181:42 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:230:21 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:240:51 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:243:26 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:243:26 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:245:60 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:263:21 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:264:22 Argument type mismatch: actual type is 'Int', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:264:49 Argument type mismatch: actual type is 'String', but 'Double' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:267:32 Cannot infer type for value parameter 'index'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:267:39 Cannot infer type for value parameter 'page'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:274:41 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:274:69 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:9 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:48 Cannot infer type for value parameter 'index'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:300:55 Cannot infer type for value parameter 'page'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:301:51 Unresolved reference 'height'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:336:20 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:371:9 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:371:23 Unresolved reference 'pageImages'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:372:23 Unresolved reference 'pageImages'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:178:50 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleCatalogTest.kt:182:42 Argument type mismatch: actual type is 'Long', but 'Color' was expected.
 FAILURE: Build failed with an exception.
 * What went wrong:
