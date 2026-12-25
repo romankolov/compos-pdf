@@ -62,7 +62,8 @@ class PdfPageSizeTest {
         assertEquals(432f, fromInches.heightPt)
 
         val fromMillimeters = PdfPageSize.ofMillimeters(25.4f, 50.8f)
-        assertEquals(fromInches.widthPt, fromMillimeters.widthPt, 0.01f)
+        assertEquals(72f, fromMillimeters.widthPt, 0.01f)
+        assertEquals(fromInches.widthPt / 4f, fromMillimeters.widthPt, 0.01f)
     }
 
     @Test

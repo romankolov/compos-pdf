@@ -84,6 +84,10 @@ public fun PdfCaptureHost(
         onDispose { graphicsContext.releaseGraphicsLayer(layer) }
     }
 
+    // Keep the session wired even before side effects run: an export can be triggered from the very
+    // first composition pass.
+    session.fontFamilyResolver = fontFamilyResolver
+    session.scrollHandle = scrollHandle
     SideEffect {
         session.fontFamilyResolver = fontFamilyResolver
         session.scrollHandle = scrollHandle

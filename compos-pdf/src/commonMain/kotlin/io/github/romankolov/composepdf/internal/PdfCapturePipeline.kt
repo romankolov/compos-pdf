@@ -33,13 +33,9 @@ internal suspend fun renderDocument(
     decorator: PdfPageDecorator?,
     recordTimeoutMillis: Long = 10_000,
     layoutTimeoutMillis: Long = 10_000,
+    hostTimeoutMillis: Long = 5_000,
 ): PdfResult {
-    if (!session.isHostAttached) {
-        throw PdfCaptureException(
-            "No PdfCaptureHost in the composition. Add `PdfCaptureHost(generator) { content() }` " +
-                "to the same composition that triggers the export."
-        )
-    }
+    awaitHostAttached(session, hostTimeoutMillis)
     val fontFamilyResolver: FontFamily.Resolver = session.fontFamilyResolver
         ?: throw PdfCaptureException("The PdfCaptureHost was never composed")
     val scrollHandle = session.scrollHandle
@@ -171,6 +167,27 @@ private suspend fun renderScrollable(
 private const val MAX_PAGES = 500
 private const val STALL_THRESHOLD_PX = 0.5f
 private const val MAX_STALLS = 8
+
+/**
+ * Waits until [PdfCaptureHost][io.github.romankolov.composepdf.PdfCaptureHost] has been composed and
+ * applied. Exporting from the very first composition pass (for example in a `LaunchedEffect` next
+ * to the host) is a common pattern, so the exporter waits for it instead of failing.
+ */
+private suspend fun awaitHostAttached(session: CaptureSession, timeoutMillis: Long) {
+    if (session.isHostAttached) return
+    val attached = withTimeoutOrNull(timeoutMillis) {
+        while (!session.isHostAttached) {
+            awaitFrame()
+        }
+        true
+    }
+    if (attached != true) {
+        throw PdfCaptureException(
+            "No PdfCaptureHost in the composition. Add `PdfCaptureHost(generator) { content() }` " +
+                "to the same composition that triggers the export."
+        )
+    }
+}
 
 private suspend fun awaitContentSettled(
     session: CaptureSession,

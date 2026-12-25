@@ -99,7 +99,9 @@ class PdfFileAssemblerTest {
         assertTrue(text.contains("/Subtype /Image"))
         assertTrue(text.contains("/Width 8 /Height 16"))
         assertTrue(text.contains("/Filter /DCTDecode /Length 64"))
-        val streamStart = text.indexOf("stream\n").let { if (it < 0) -1 else it + 7 }
+        // the image stream is the one that follows the image dictionary
+        val imageDict = text.indexOf("/Subtype /Image")
+        val streamStart = text.indexOf("stream\n", imageDict).let { if (it < 0) -1 else it + 7 }
         assertTrue(streamStart > 0)
         assertTrue(bytes.copyOfRange(streamStart, streamStart + 64).contentEquals(jpeg))
     }
