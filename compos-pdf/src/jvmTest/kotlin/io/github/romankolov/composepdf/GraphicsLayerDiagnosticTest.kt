@@ -80,7 +80,7 @@ class GraphicsLayerDiagnosticTest {
                     .size(80.dp, 80.dp)
                     .drawWithContent {
                         recorded = IntSize(size.width.roundToInt(), size.height.roundToInt())
-                        remembered.record(localDensity, layoutDirection, recorded) {
+                        remembered.record(size = recorded) {
                             this@drawWithContent.drawContent()
                         }
                     },
@@ -107,7 +107,7 @@ class GraphicsLayerDiagnosticTest {
                     .size(80.dp, 80.dp)
                     .drawWithContent {
                         recorded = IntSize(size.width.roundToInt(), size.height.roundToInt())
-                        remembered.record(localDensity, layoutDirection, recorded) {
+                        remembered.record(size = recorded) {
                             this@drawWithContent.drawContent()
                         }
                         drawLayer(remembered)

@@ -140,7 +140,10 @@ private fun CaptureLayout(
                                 size.width.roundToInt().coerceAtLeast(1),
                                 size.height.roundToInt().coerceAtLeast(1),
                             )
-                            layer.record(density, layoutDirection, recordedSize) {
+                            // `DrawScope.record` (not `GraphicsLayer.record`) is required: Compose
+                            // overrides it so that `drawContent()` draws into the layer instead of
+                            // the canvas that is currently being drawn to.
+                            layer.record(size = recordedSize) {
                                 this@drawWithContent.drawContent()
                             }
                             session.completeRecord(
