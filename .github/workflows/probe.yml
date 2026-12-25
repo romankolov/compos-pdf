@@ -1,0 +1,22 @@
+name: probe
+on:
+  push:
+    paths:
+      - 'scripts/probe-versions.sh'
+      - '.github/workflows/probe.yml'
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: bash scripts/probe-versions.sh > /tmp/probe.log 2>&1; cat /tmp/probe.log
+      - name: Publish
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish-ci.sh /tmp/probe.log
