@@ -86,19 +86,43 @@ internal fun pageImages(pdf: ByteArray): List<BufferedImage> {
     val images = ArrayList<BufferedImage>()
     var cursor = 0
     while (true) {
-        val dictionary = pdf.indexOf("/Filter /DCTDecode /Length ", cursor)
+        val dictionary = pdf.indexOfText("/Filter /DCTDecode /Length ", cursor)
         if (dictionary < 0) break
         val lengthStart = dictionary + "/Filter /DCTDecode /Length ".length
-        val length = pdf.copyOfRange(lengthStart, pdf.indexOf(' '.code.toByte(), lengthStart).let { if (it < 0) pdf.size else it })
-            .decodeToString()
-            .toInt()
-        val streamStart = pdf.indexOf("stream\n", lengthStart) + "stream\n".length
+        val lengthEnd = pdf.indexOfByte(' '.code.toByte(), lengthStart)
+        val length = pdf.decodeToString(lengthStart, lengthEnd).toInt()
+        val streamStart = pdf.indexOfText("stream\n", lengthStart) + "stream\n".length
         images += requireNotNull(ImageIO.read(ByteArrayInputStream(pdf, streamStart, length))) {
             "page ${images.size + 1} is not a readable JPEG"
         }
         cursor = streamStart + length
     }
     return images
+}
+
+private fun ByteArray.indexOfByte(value: Byte, from: Int): Int {
+    for (index in from until size) {
+        if (this[index] == value) return index
+    }
+    return -1
+}
+
+private fun ByteArray.indexOfText(text: String, from: Int): Int {
+    val needle = text.encodeToByteArray()
+    if (needle.isEmpty()) return from
+    var index = from
+    while (index <= size - needle.size) {
+        var matched = true
+        for (offset in needle.indices) {
+            if (this[index + offset] != needle[offset]) {
+                matched = false
+                break
+            }
+        }
+        if (matched) return index
+        index++
+    }
+    return -1
 }
 
 /** Number of pixels in [this] equal to [color] (alpha ignored), used for content assertions. */
