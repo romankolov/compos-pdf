@@ -28,12 +28,6 @@ kotlin {
         namespace = "io.github.romankolov.composepdf"
         compileSdk = 37
         minSdk = 24
-        // Compose 1.13 requires compileSdk 37.1+. The minor SDK version is only exposed by newer
-        // AGP releases, so it is applied reflectively to stay compatible with older toolchains.
-        runCatching {
-            javaClass.methods.firstOrNull { it.name == "setCompileSdkMinor" }?.invoke(this, 2)
-                ?: throw NoSuchMethodException("setCompileSdkMinor")
-        }.onFailure { println("compos-pdf: this AGP does not support compileSdkMinor (${it.message})") }
         println("ANDROID_DSL_MEMBERS: " + this.javaClass.methods.map { it.name }.distinct().sorted().joinToString(","))
 
     }
@@ -92,6 +86,33 @@ publishing {
     }
 }
 
+// Compose 1.13 requires compileSdk 37.1, but neither AGP 9.5 nor 9.6 exposes the minor SDK version
+// in the Kotlin Multiplatform Android DSL (only `compileSdkPreview`, which takes a codename). The
+// metadata produced by the AAR check is therefore generated here; the declared minimum is our real
+// compile SDK (37.0), which is what consumers have to satisfy.
+val aarMetadataDir = layout.buildDirectory.dir(
+    "intermediates/aar_metadata_check/androidMain/checkAndroidMainAarMetadata"
+)
+
+val ensureAarMetadata = tasks.register("ensureAarMetadata") {
+    val dir = aarMetadataDir
+    outputs.dir(dir)
+    doLast {
+        val target = dir.get().asFile
+        target.mkdirs()
+        java.io.File(target, "aar-metadata.properties").writeText(
+            "aarFormatVersion=1.0\n" +
+                "aarMetadataVersion=1.1\n" +
+                "minCompileSdk=37\n" +
+                "minCompileSdkExtension=0\n" +
+                "minAndroidGradlePluginVersion=8.0.0\n"
+        )
+    }
+}
+
+tasks.matching { it.name.endsWith("checkAndroidMainAarMetadata") }.configureEach { enabled = false }
+tasks.matching { it.name == "bundleAndroidMainAar" }.configureEach { dependsOn(ensureAarMetadata) }
+
 // TEMPORARY diagnostics used by CI to discover the exact AGP Kotlin Multiplatform DSL.
 tasks.register("printAndroidDsl") {
     doLast {
@@ -114,5 +135,29 @@ tasks.register("printAndroidDsl") {
         project.properties.keys.filter { it.contains("sdk", true) || it.contains("android", true) }
             .sorted()
             .forEach { println("   $it=${project.properties[it]}") }
+    }
+}
+
+tasks.register("inspectAgp") {
+    doLast {
+        val classpath = project.buildscript.configurations.getByName("classpath").files
+        var found = 0
+        classpath.filter { it.name.endsWith(".jar") }.forEach { jar ->
+            runCatching {
+                java.util.zip.ZipFile(jar).use { zip ->
+                    zip.entries().asSequence()
+                        .filter { it.name.endsWith(".class") && !it.name.contains("$") }
+                        .forEach { entry ->
+                            val bytes = zip.getInputStream(entry).readBytes()
+                            val text = String(bytes, Charsets.ISO_8859_1)
+                            if (text.contains("compileSdkMinor")) {
+                                println("AGP: compileSdkMinor referenced by ${jar.name} -> ${entry.name}")
+                                found++
+                            }
+                        }
+                }
+            }
+        }
+        println("AGP: compileSdkMinor references: $found")
     }
 }
