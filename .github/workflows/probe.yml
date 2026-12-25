@@ -19,4 +19,4 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: cp /tmp/probe.log ./probe.log 2>/dev/null; bash scripts/publish-ci.sh probe.log
+        run: bash scripts/publish-ci.sh /tmp/probe.log

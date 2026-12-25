@@ -10,6 +10,12 @@ if [ "$#" -eq 0 ]; then echo "nothing to publish"; exit 0; fi
 : "${GITHUB_TOKEN:?GITHUB_TOKEN required}"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY required}"
 
+# resolve inputs before changing directory
+resolved=()
+for item in "${resolved[@]:-}"; do
+  if [ -e "$item" ]; then resolved+=("$(cd "$(dirname "$item")" && pwd)/$(basename "$item")"); fi
+done
+
 work=$(mktemp -d)
 cd "$work" || exit 1
 git init -q .
@@ -21,7 +27,7 @@ git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHU
 git fetch -q --depth 1 origin ci-logs 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null
 mkdir -p ci
 
-for item in "$@"; do
+for item in "${resolved[@]:-}"; do
   if [ -d "$item" ]; then
     cp -a "$item"/. ci/ 2>/dev/null
   elif [ -f "$item" ]; then
