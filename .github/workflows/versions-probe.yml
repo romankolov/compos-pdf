@@ -2,6 +2,9 @@ name: Versions probe
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/versions-probe.yml'
 
 jobs:
   probe:
