@@ -70,12 +70,7 @@ internal object Paginator {
             val remaining = contentHeightPx - offset
             if (remaining <= EPSILON) break
 
-            if (remaining <= bodyHeightPx + EPSILON) {
-                slices += PageSlice(index, offset, remaining)
-                break
-            }
-
-            val naturalEnd = offset + bodyHeightPx
+            val naturalEnd = minOf(offset + bodyHeightPx, contentHeightPx)
             // Prefer the latest explicit break that fits on this page and still fills it enough.
             val explicitEnd = breaks
                 .asSequence()

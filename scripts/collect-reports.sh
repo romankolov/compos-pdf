@@ -47,6 +47,19 @@ if [ "$found" -eq 0 ]; then
   echo "| - | no test results found | - | - | - | - |" >> "$summary"
 fi
 
+# Diagnostic lines printed by tests (DIAG ...)
+diag=$(grep -h -o "DIAG[^<]*" $(find . -path '*/build/test-results/*' -name '*.xml' 2>/dev/null) 2>/dev/null | sort -u || true)
+if [ -n "$diag" ]; then
+  {
+    echo
+    echo "## Diagnostics"
+    echo
+    echo '```'
+    echo "$diag"
+    echo '```'
+  } >> "$summary"
+fi
+
 # Generated example PDFs and any other artifacts produced by tests
 while IFS= read -r dir; do
   mkdir -p "$out/artifacts"
