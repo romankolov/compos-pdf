@@ -58,51 +58,23 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:allMetadataJar
 > Task :compos-pdf:androidPreBuild UP-TO-DATE
 > Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
-> Task :sample:checkJvmMainComposeLibrariesCompatibility
-> Task :sample:kmpPartiallyResolvedDependenciesChecker
-> Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :sample:convertXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForCommonMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForCommonMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForCommonMain SKIPPED
-> Task :sample:convertXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:copyNonXmlValueResourcesForJvmMain NO-SOURCE
-> Task :sample:prepareComposeResourcesTaskForJvmMain NO-SOURCE
-> Task :sample:generateResourceAccessorsForJvmMain SKIPPED
-> Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :sample:generateComposeResClass SKIPPED
-> Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :compos-pdf:checkAndroidMainAarMetadata FAILED
 > Task :compos-pdf:mergeAndroidMainJniLibFolders
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798209738067.json
+> Task :sample:checkJvmMainComposeLibrariesCompatibility
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798209905930.json
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
 Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
 > A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
-   > 9 issues were found when checking AAR metadata:
+   > 4 issues were found when checking AAR metadata:
      
-       1.  Dependency 'androidx.compose.animation:animation-core-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-36.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       2.  Dependency 'androidx.compose.animation:animation-android:1.13.0' requires libraries and applications that
+       1.  Dependency 'androidx.compose.animation:animation-android:1.13.0' requires libraries and applications that
            depend on it to compile against version 37.1 or later of the
            Android APIs.
      
-           :compos-pdf is currently compiled against android-36.
+           :compos-pdf is currently compiled against android-37.0.
      
            Recommended action: Update this project to use a newer compileSdk
            of at least 37.1, for example 37.2.
@@ -113,11 +85,11 @@ Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered 
            minSdk (which determines which devices the app can be installed
            on).
      
-       3.  Dependency 'androidx.compose.foundation:foundation-layout-android:1.13.0' requires libraries and applications that
+       2.  Dependency 'androidx.compose.foundation:foundation-layout-android:1.13.0' requires libraries and applications that
            depend on it to compile against version 37.1 or later of the
            Android APIs.
      
-           :compos-pdf is currently compiled against android-36.
+           :compos-pdf is currently compiled against android-37.0.
      
            Recommended action: Update this project to use a newer compileSdk
            of at least 37.1, for example 37.2.
@@ -128,11 +100,11 @@ Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered 
            minSdk (which determines which devices the app can be installed
            on).
      
-       4.  Dependency 'androidx.compose.foundation:foundation-android:1.13.0' requires libraries and applications that
+       3.  Dependency 'androidx.compose.foundation:foundation-android:1.13.0' requires libraries and applications that
            depend on it to compile against version 37.1 or later of the
            Android APIs.
      
-           :compos-pdf is currently compiled against android-36.
+           :compos-pdf is currently compiled against android-37.0.
      
            Recommended action: Update this project to use a newer compileSdk
            of at least 37.1, for example 37.2.
@@ -143,74 +115,14 @@ Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered 
            minSdk (which determines which devices the app can be installed
            on).
      
-       5.  Dependency 'androidx.compose.ui:ui-graphics-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-36.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       6.  Dependency 'androidx.compose.ui:ui-text-android:1.13.0' requires libraries and applications that
-           depend on it to compile against version 37 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-36.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       7.  Dependency 'androidx.compose.ui:ui-android:1.13.0' requires libraries and applications that
+       4.  Dependency 'androidx.compose.ui:ui-android:1.13.0' requires libraries and applications that
            depend on it to compile against version 37.1 or later of the
            Android APIs.
      
-           :compos-pdf is currently compiled against android-36.
+           :compos-pdf is currently compiled against android-37.0.
      
            Recommended action: Update this project to use a newer compileSdk
            of at least 37.1, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       8.  Dependency 'androidx.core:core-ktx:1.19.0' requires libraries and applications that
-           depend on it to compile against version 37 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-36.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37, for example 37.2.
-     
-           Note that updating a library or application's compileSdk (which
-           allows newer APIs to be used) can be done separately from updating
-           targetSdk (which opts the app in to new runtime behavior) and
-           minSdk (which determines which devices the app can be installed
-           on).
-     
-       9.  Dependency 'androidx.core:core:1.19.0' requires libraries and applications that
-           depend on it to compile against version 37 or later of the
-           Android APIs.
-     
-           :compos-pdf is currently compiled against android-36.
-     
-           Recommended action: Update this project to use a newer compileSdk
-           of at least 37, for example 37.2.
      
            Note that updating a library or application's compileSdk (which
            allows newer APIs to be used) can be done separately from updating
@@ -224,5 +136,5 @@ Execution failed for task ':compos-pdf:checkAndroidMainAarMetadata' (registered 
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 33s
-8 actionable tasks: 8 executed
+BUILD FAILED in 50s
+7 actionable tasks: 7 executed
