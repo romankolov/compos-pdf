@@ -97,7 +97,7 @@ internal class CaptureSession {
      */
     var contentRootCoordinates: LayoutCoordinates? = null
 
-    private val breakPositions = LinkedHashMap<Int, Float>()
+    private val breakNodes = LinkedHashMap<Int, LayoutCoordinates>()
     private var breakSnapshot: List<Float> = emptyList()
 
     // ---- record protocol ----
@@ -146,20 +146,29 @@ internal class CaptureSession {
      * Called from `onGloballyPositioned`, i.e. once the node is placed.
      */
     fun onBreakPlaced(id: Int, coordinates: LayoutCoordinates) {
-        val root = contentRootCoordinates ?: return
-        if (!root.isAttached || !coordinates.isAttached) return
-        val offset: Offset = root.localPositionOf(coordinates, Offset.Zero)
-        breakPositions[id] = offset.y
-        breakSnapshot = breakPositions.values.sorted()
+        breakNodes[id] = coordinates
     }
 
     fun onBreakRemoved(id: Int) {
-        breakPositions.remove(id)
-        breakSnapshot = breakPositions.values.sorted()
+        breakNodes.remove(id)
     }
 
     /** Explicit page break offsets (content px, relative to the content root). */
-    fun explicitBreaks(): List<Float> = breakSnapshot
+    fun explicitBreaks(): List<Float> {
+        if (breakNodes.isEmpty()) return emptyList()
+        // Resolved on demand: a break can be placed before the content root is known.
+        breakSnapshot = resolveBreakOffsets()
+        return breakSnapshot
+    }
+
+    private fun resolveBreakOffsets(): List<Float> {
+        val root = contentRootCoordinates ?: return breakSnapshot
+        if (!root.isAttached) return breakSnapshot
+        return breakNodes.values
+            .filter { it.isAttached }
+            .map { root.localPositionOf(it, Offset.Zero).y }
+            .sorted()
+    }
 
     /** Requests a recording of the captured composition. */
     fun requestRecord(): CompletableDeferred<RecordedContent> {
