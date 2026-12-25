@@ -394,6 +394,12 @@ as the `compos-pdf-samples` artifact, downloadable from the run page.
 - **Animations**: `InfiniteTransition`s never settle. The exporter records whatever the frame it
   records shows, so disable animations (or drive them from a value that is fixed during export) for
   reproducible output.
+- **Rows are not kept together**: pagination slices at the page body height, so a table row (or a
+  card) that straddles the boundary is cut in two - the lower half continues at the top of the next
+  page. Nothing is lost, but a header row is **not** repeated automatically: size the rows so they
+  divide the body height, split the table into per-page chunks with `PdfPageBreak()`, or capture it
+  as a `LazyColumn` (its viewport *is* the page body, so whatever is drawn at the top of the viewport
+  appears on every page).
 - **Lazy lists** require the `PdfScrollHandle`; without it, measuring them throws (Compose rule) and
   the export fails with a `PdfCaptureException`.
 - **Desktop output is raster**. Vector output on the JVM needs a Skia display-list → PDF backend,
