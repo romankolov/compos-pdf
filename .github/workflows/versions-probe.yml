@@ -1,0 +1,25 @@
+name: Versions probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kotlin
+        run: curl -s https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>2\.[0-9.]+</version>' | tail -8
+      - name: Compose Multiplatform gradle plugin
+        run: curl -s https://repo1.maven.org/maven2/org/jetbrains/compose/compose-gradle-plugin/maven-metadata.xml | grep -oE '<version>1\.[0-9.]+</version>' | tail -8
+      - name: compose-gradle-plugin 1.13.0 pom
+        run: curl -s https://repo1.maven.org/maven2/org/jetbrains/compose/compose-gradle-plugin/1.13.0/compose-gradle-plugin-1.13.0.pom | head -60
+      - name: compose ui runtime versions
+        run: curl -s https://repo1.maven.org/maven2/org/jetbrains/compose/runtime/runtime/maven-metadata.xml | grep -oE '<latest>[^<]+</latest>|<release>[^<]+</release>'
+      - name: AGP
+        run: curl -s https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml | grep -oE '<version>9\.[0-9.]+</version>' | tail -6
+      - name: AGP 8 latest
+        run: curl -s https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml | grep -oE '<version>8\.[0-9.]+</version>' | tail -4
+      - name: Gradle versions
+        run: curl -s https://services.gradle.org/versions/current | head -20
+      - name: Android SDK
+        run: ls $ANDROID_HOME/platforms; java -version 2>&1
