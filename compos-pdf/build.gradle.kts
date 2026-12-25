@@ -24,10 +24,18 @@ kotlin {
         }
     }
 
-    androidLibrary {
+    android {
         namespace = "io.github.romankolov.composepdf"
         compileSdk = 37
         minSdk = 24
+        // AGP exposes the minor compile SDK version only in newer releases; apply it when available.
+        runCatching {
+            val setter = javaClass.methods.firstOrNull { it.name == "setCompileSdkMinor" }
+                ?: throw NoSuchMethodException()
+            setter.invoke(this, 2)
+        }.onFailure {
+            println("compos-pdf: this AGP cannot express compileSdk 37.2 (${it.javaClass.simpleName})")
+        }
     }
 
     sourceSets {

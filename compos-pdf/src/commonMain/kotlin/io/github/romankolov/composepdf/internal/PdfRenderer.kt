@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.intl.LocaleList
 import io.github.romankolov.composepdf.PdfPageDecorator
 import io.github.romankolov.composepdf.PdfPageDecorationScope
 import io.github.romankolov.composepdf.PdfPageInfo
@@ -91,8 +92,10 @@ internal class PdfRenderer(
                 defaultFontFamilyResolver = fontFamilyResolver,
                 defaultDensity = density,
                 defaultLayoutDirection = recorded.layoutDirection,
+                defaultLocaleList = LocaleList.current,
             ).also { textMeasurer = it }
 
+            // Decorations are drawn in PDF points, exactly like the content above.
             canvasDrawScope.draw(
                 density = density,
                 layoutDirection = recorded.layoutDirection,
@@ -100,22 +103,25 @@ internal class PdfRenderer(
                 size = Size(pageWidthPx, pageHeightPx),
             ) {
                 scale(scaleX = 1f / d, scaleY = 1f / d, pivot = Offset.Zero) {
-                val scope: DrawScope = this
-                val info = PdfPageInfo(
-                    index = pageIndex,
-                    pageCount = pageCount,
-                    pageWidthPt = doc.pageWidthPt,
-                    pageHeightPt = doc.pageHeightPt,
-                    pageWidthPx = pageWidthPx,
-                    pageHeightPx = pageHeightPx,
-                    marginStartPx = bodyLeftPx,
-                    marginTopPx = bodyTopPx,
-                    marginEndPx = doc.rightPt * d,
-                    marginBottomPx = doc.bottomPt * d,
-                )
-                pageDecorator.decorate(
-                    PdfPageDecorationScope(info = info, drawScope = scope, textMeasurer = measurer)
-                )
+                    val scope: DrawScope = this
+                    pageDecorator.decorate(
+                        PdfPageDecorationScope(
+                            info = PdfPageInfo(
+                                index = pageIndex,
+                                pageCount = pageCount,
+                                pageWidthPt = doc.pageWidthPt,
+                                pageHeightPt = doc.pageHeightPt,
+                                pageWidthPx = pageWidthPx,
+                                pageHeightPx = pageHeightPx,
+                                marginStartPx = bodyLeftPx,
+                                marginTopPx = bodyTopPx,
+                                marginEndPx = doc.rightPt * d,
+                                marginBottomPx = doc.bottomPt * d,
+                            ),
+                            drawScope = scope,
+                            textMeasurer = measurer,
+                        )
+                    )
                 }
             }
         }
