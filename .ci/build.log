@@ -1,40 +1,9 @@
-Fetching distribution.
-Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
-............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
-
-Welcome to Gradle 9.9.4!
-
-Here are the highlights of this release:
- - Performance improvements for Kotlin DSL compilation
- - Test filtering for non-method JUnit Platform tests
- - Wrapper settings preserved on upgrade
- - Predefined groups in the Problems API
-
-For more details see https://docs.gradle.org/9.9.4/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:41:25: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:42:25: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:43:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:54:36: 'val uiTest: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:55:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:56:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
 
 > Configure project :compos-pdf
 WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
 Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
-implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
-implementation("org.jetbrains.compose.material:material:<composeVersion>")
-Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
 
 > Task :compos-pdf:kmpPartiallyResolvedDependenciesChecker
 > Task :compos-pdf:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -44,19 +13,6 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:copyNonXmlValueResourcesForCommonMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForCommonMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForCommonMain SKIPPED
-> Task :compos-pdf:transformCommonMainDependenciesMetadata
-> Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
-> Task :compos-pdf:generateProjectStructureMetadata
-> Task :compos-pdf:metadataCommonMainProcessResources NO-SOURCE
-> Task :compos-pdf:metadataCommonMainClasses UP-TO-DATE
-> Task :compos-pdf:allMetadataJar
-> Task :compos-pdf:androidPreBuild UP-TO-DATE
-> Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
-> Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
-> Task :compos-pdf:mergeAndroidMainJniLibFolders
-> Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
-> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
-> Task :compos-pdf:ensureAarMetadata
 > Task :sample:checkJvmMainComposeLibrariesCompatibility
 > Task :sample:kmpPartiallyResolvedDependenciesChecker
 > Task :sample:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -71,26 +27,52 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :sample:generateActualResourceCollectorsForJvmMain SKIPPED
 > Task :sample:generateComposeResClass SKIPPED
 > Task :sample:generateExpectResourceCollectorsForCommonMain SKIPPED
-> Task :compos-pdf:extractAndroidMainAnnotations
+> Task :compos-pdf:transformCommonMainDependenciesMetadata
+> Task :compos-pdf:compileCommonMainKotlinMetadata SKIPPED
+> Task :compos-pdf:generateProjectStructureMetadata
+> Task :compos-pdf:metadataCommonMainProcessResources NO-SOURCE
+> Task :compos-pdf:metadataCommonMainClasses UP-TO-DATE
+> Task :compos-pdf:allMetadataJar
+> Task :compos-pdf:androidPreBuild UP-TO-DATE
+> Task :compos-pdf:preAndroidMainBuild UP-TO-DATE
+> Task :compos-pdf:checkAndroidMainAarMetadata SKIPPED
+> Task :compos-pdf:mergeAndroidMainJniLibFolders
+> Task :compos-pdf:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :compos-pdf:copyAndroidMainJniLibsProjectOnly
+> Task :compos-pdf:ensureAarMetadata
+> Task :compos-pdf:extractAndroidMainAnnotations FROM-CACHE
 > Task :compos-pdf:generateAndroidMainEmptyResourceFiles
 > Task :compos-pdf:convertXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForAndroidMain SKIPPED
 > Task :compos-pdf:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :compos-pdf:compileAndroidMain FROM-CACHE
+> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
+> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
 > Task :compos-pdf:prepareAndroidMainArtProfile
 > Task :compos-pdf:prepareLintJarForPublish
+> Task :compos-pdf:processAndroidMainManifest FROM-CACHE
+> Task :compos-pdf:compressAndroidMainJavaRes FROM-CACHE
 > Task :compos-pdf:writeAndroidMainAarMetadata
 > Task :compos-pdf:checkJvmMainComposeLibrariesCompatibility
 > Task :compos-pdf:convertXmlValueResourcesForJvmMain NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :compos-pdf:mergeAndroidMainJavaResource
 > Task :compos-pdf:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :compos-pdf:syncAndroidMainLibJars FROM-CACHE
+> Task :compos-pdf:bundleAndroidMainAar
+> Task :compos-pdf:assembleAndroidMain
 > Task :compos-pdf:generateResourceAccessorsForJvmMain SKIPPED
 > Task :compos-pdf:generateActualResourceCollectorsForJvmMain SKIPPED
-> Task :compos-pdf:processAndroidMainManifest
+> Task :compos-pdf:compileKotlinJvm FROM-CACHE
+> Task :compos-pdf:compileJvmMainJava NO-SOURCE
 > Task :compos-pdf:assembleJvmMainResources
 > Task :compos-pdf:jvmProcessResources
 > Task :compos-pdf:processJvmMainResources SKIPPED
+> Task :compos-pdf:jvmMainClasses
+> Task :compos-pdf:jvmJar
+> Task :compos-pdf:assemble
 > Task :compos-pdf:checkJvmTestComposeLibrariesCompatibility
 > Task :compos-pdf:convertXmlValueResourcesForCommonTest NO-SOURCE
 > Task :compos-pdf:copyNonXmlValueResourcesForCommonTest NO-SOURCE
@@ -100,62 +82,50 @@ w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36:
 > Task :compos-pdf:copyNonXmlValueResourcesForJvmTest NO-SOURCE
 > Task :compos-pdf:prepareComposeResourcesTaskForJvmTest NO-SOURCE
 > Task :compos-pdf:generateResourceAccessorsForJvmTest SKIPPED
+> Task :sample:compileKotlinJvm FROM-CACHE
 > Task :compos-pdf:assembleJvmTestResources
 > Task :compos-pdf:jvmTestProcessResources
 > Task :compos-pdf:processJvmTestResources SKIPPED
 > Task :compos-pdf:androidSourcesJar
+> Task :compos-pdf:generateMetadataFileForAndroidPublication
 > Task :compos-pdf:generatePomFileForAndroidPublication
+> Task :compos-pdf:publishAndroidPublicationToMavenLocal
 > Task :compos-pdf:jvmSourcesJar
+> Task :compos-pdf:generateMetadataFileForJvmPublication
 > Task :compos-pdf:generatePomFileForJvmPublication
+> Task :compos-pdf:publishJvmPublicationToMavenLocal
 > Task :compos-pdf:buildKotlinToolingMetadata
 > Task :compos-pdf:sourcesJar
 > Task :compos-pdf:generateMetadataFileForKotlinMultiplatformPublication
 > Task :compos-pdf:generatePomFileForKotlinMultiplatformPublication
 > Task :compos-pdf:publishKotlinMultiplatformPublicationToMavenLocal
-
-> Task :compos-pdf:compileAndroidMain
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
-
-> Task :compos-pdf:mergeAndroidMainGeneratedProguardFiles
-> Task :compos-pdf:mergeAndroidMainConsumerProguardFiles
-
-> Task :compos-pdf:compileKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:95:48 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions, use LocalLocaleList.current instead. Outside composables, pass the current locale list explicitly from an observable state source.
-
-> Task :compos-pdf:compressAndroidMainJavaRes
-> Task :compos-pdf:compileJvmMainJava NO-SOURCE
-> Task :compos-pdf:jvmMainClasses
-> Task :compos-pdf:mergeAndroidMainJavaResource
-> Task :compos-pdf:jvmJar
-> Task :compos-pdf:syncAndroidMainLibJars
-> Task :compos-pdf:bundleAndroidMainAar
-> Task :compos-pdf:assembleAndroidMain
-> Task :compos-pdf:assemble
-> Task :compos-pdf:generateMetadataFileForAndroidPublication
-> Task :compos-pdf:publishAndroidPublicationToMavenLocal
-> Task :compos-pdf:generateMetadataFileForJvmPublication
-> Task :compos-pdf:publishJvmPublicationToMavenLocal
 > Task :compos-pdf:publishToMavenLocal
-> Task :sample:compileKotlinJvm
 
-> Task :compos-pdf:compileTestKotlinJvm
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/GraphicsLayerCaptureTest.kt:61:57 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:57:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:82:45 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:106:43 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:145:49 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:182:46 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:48:28 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:55:31 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:64:29 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
-
-> Task :compos-pdf:compileJvmTestJava NO-SOURCE
-> Task :compos-pdf:jvmTestClasses
-> Task :compos-pdf:jvmTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798214039326.json
+> Task :compos-pdf:compileTestKotlinJvm FAILED
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:89:38 Argument type mismatch: actual type is 'String', but 'Byte' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:89:69 Too many arguments for 'fun ByteArray.indexOf(element: Byte): Int'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:92:82 Too many arguments for 'fun ByteArray.indexOf(element: Byte): Int'.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:95:39 Argument type mismatch: actual type is 'String', but 'Byte' was expected.
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:95:51 Too many arguments for 'fun ByteArray.indexOf(element: Byte): Int'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798216989488.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/compos-pdf/compos-pdf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 1m 47s
-46 actionable tasks: 46 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compos-pdf:compileTestKotlinJvm' (registered in build file 'compos-pdf/build.gradle.kts').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+       Kotlin compiler error
+         Argument type mismatch: actual type is 'String', but 'Byte' was expected.
+         Location: /home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/SampleTestSupport.kt:89
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 23s
+45 actionable tasks: 38 executed, 7 from cache
