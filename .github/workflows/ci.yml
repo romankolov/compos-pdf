@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          .gradlew --no-daemon --console=plain --continue \
+          ./gradlew --no-daemon --console=plain --continue \
             :compos-pdf:assemble \
             :compos-pdf:jvmTest \
             :compos-pdf:publishToMavenLocal \
