@@ -114,8 +114,14 @@ Guards: at most 500 pages, at most 8 consecutive stalls per scroll, per-scroll `
 `PdfPageSink` has two implementations:
 
 - **Android** — `android.graphics.pdf.PdfDocument`; `Canvas(page.canvas)` per page, real vector output.
-- **JVM** — Skia surface at `renderDpi` (page points × dpi / 72), the layer is replayed at that scale,
-  the surface is snapshotted to a JPEG and appended by `PdfFileAssembler`.
+- **JVM** — an `ImageBitmap` at `renderDpi` (page points × dpi / 72), the layer is replayed at that
+  scale, then encoded either losslessly (`/FlateDecode`, raw `DeviceRGB` scanlines deflated with
+  `java.util.zip.Deflater` — the default) or as JPEG (`/DCTDecode`), and appended by
+  `PdfFileAssembler`.
+
+Skia (through skiko) does not expose its PDF backend, so a vector sink is not possible on the JVM;
+the lossless encoding is the closest the platform allows — see the README section
+"Vector vs raster".
 
 ### PdfFileAssembler
 
@@ -123,8 +129,8 @@ A small, dependency-free PDF writer:
 
 - Header `%PDF-1.4`, one `/Type /Page` per page, `/Type /Pages` tree, `/Type /Catalog`, `/Info` from
   `PdfMetadata`, `MediaBox` in points.
-- Page images are embedded as `/Subtype /Image /Filter /DCTDecode /Length <n>` streams (JPEG bytes
-  copied verbatim — no re-encoding, so quality stays exactly as rendered).
+- Page images are embedded as `/Subtype /Image` streams with either `/Filter /FlateDecode` (lossless
+  `DeviceRGB`, the default) or `/Filter /DCTDecode` (JPEG bytes, copied verbatim — no re-encoding).
 - A classic cross-reference table plus trailer is written last; object offsets are accumulated while
   emitting.
 

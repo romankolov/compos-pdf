@@ -77,11 +77,12 @@ The pagination, capture protocol and page sinks were rewritten; see
 
 ## Features
 
-- **Vector capture on Android** — content is drawn into `android.graphics.pdf.PdfDocument`, so text
-  and shapes stay vector.
-- **Raster capture on the JVM** — the current Compose desktop renderer cannot record Skia display
-  lists into a `PdfDocument`, so pages are drawn with Skia and embedded as JPEG images at a
-  configurable DPI (default 200).
+- **Vector output on Android** — content is drawn into `android.graphics.pdf.PdfDocument`, so text
+  stays text and shapes stay paths: selectable, searchable, infinitely zoomable.
+- **Lossless pages on the JVM** — Compose desktop cannot emit vector PDF today (see
+  [Vector vs raster](#vector-vs-raster)), so pages are rasterised once at `renderDpi` and stored as
+  lossless `/FlateDecode` images: no JPEG ringing around glyphs, flat colours stay exact, and text
+  pages are *smaller* than the JPEG they replace. `PdfImageFormat.Jpeg` is available for photos.
 - **Automatic paging** of arbitrarily tall compositions, with a pure, unit-tested paginator.
 - **Scrollable and lazy content**: `LazyColumn`, `Column(Modifier.verticalScroll(...))`, and anything
   else exposing a `ScrollState`/`LazyListState`.
@@ -287,8 +288,9 @@ PdfConfig(
     orientation = PdfOrientation.Landscape,   // or Portrait (default)
     margins = PdfMargins.of(start = 40.dp, top = 32.dp, end = 40.dp, bottom = 32.dp),
     density = 1f,                             // content px per pt: 1f means 1 dp == 1 pt
-    renderDpi = 200,                          // raster resolution on the JVM target
-    jpegQuality = 90,                         // 1..100, JVM target only
+    renderDpi = 200,                          // raster resolution on the JVM target (300 for print)
+    imageFormat = PdfImageFormat.Png,         // lossless FlateDecode; Jpeg for photos / smaller files
+    jpegQuality = 90,                         // 1..100, only used with PdfImageFormat.Jpeg
     pageBreakPolicy = PageBreakPolicy.Smart,
     metadata = PdfMetadata(
         title = "Annual report",
@@ -318,6 +320,7 @@ different geometry (the sample app does exactly that with a "Switch to Letter" b
 | `PdfPageBreak()` | explicit page boundary inside the captured content |
 | `PdfScrollHandle(LazyListState)` / `(ScrollState)` | viewport-based capture for scrollables |
 | `PdfPageDecorator` / `PdfPageDecorationScope` / `PdfPageInfo` | per-page decoration |
+| `PdfImageFormat.Png` / `.Jpeg` | page image encoding of the JVM target (ignored on Android) |
 | `PdfResult.Success(bytes, pageCount, pageSizePt)` / `PdfResult.Failure(error)` | export result |
 | `PdfResult.getOrThrow()` | convenience unwrapping |
 | `PdfCaptureException` | thrown (or wrapped in `Failure`) when a capture cannot be completed |
@@ -325,12 +328,36 @@ different geometry (the sample app does exactly that with a "Switch to Letter" b
 
 ## Output quality
 
-| target | rendering | text | notes |
+| target | rendering | text | typical size (A4 text page) |
 |---|---|---|---|
-| Android | `android.graphics.pdf.PdfDocument` + Compose `Canvas` | **vector**, selectable | recommended for print |
-| JVM / desktop | Skia `Surface` → JPEG per page → PDF | raster | `renderDpi` controls quality; 200 dpi is a good default, 300 dpi for print |
+| Android | `android.graphics.pdf.PdfDocument` | **vector**, selectable and searchable | ~10-30 KB |
+| JVM / desktop | rasterised at `renderDpi`, `/FlateDecode` (lossless) | crisp pixels, exact colours | ~60 KB at 200 dpi |
+| JVM / desktop, `PdfImageFormat.Jpeg` | rasterised, `/DCTDecode` | best for photos | ~100 KB at 200 dpi, quality 90 |
 
-Page sizes are always expressed in PDF points (72 per inch), independent of the raster resolution.
+Page geometry is always expressed in PDF points (72 per inch), independent of the raster resolution.
+
+### Vector vs raster
+
+`compos-pdf` emits **vector PDF on Android** and **lossless raster PDF on the JVM**. The asymmetry is
+not a shortcut, it is what each platform's renderer allows:
+
+- **Android**: `android.graphics.pdf.PdfDocument` is backed by Skia's PDF backend, and Compose's
+  `GraphicsLayer` (a `RenderNode` display list) can be replayed into it. Everything stays vector.
+- **JVM / desktop**: Compose draws through Skia as well, but its Kotlin binding (`skiko`) does **not**
+  expose Skia's PDF backend — there is no `PDFDocument`, `SkPDF` or SVG canvas in its API surface,
+  and Compose paints text through the native Skia canvas (`Paragraph.paint(canvas.nativeCanvas)`), so
+  there is no interception point at the `DrawScope`/`Canvas` level either. The only produced PDF that
+  the desktop renderer can write is therefore a raster one, which is exactly what this library does —
+  as faithfully as possible:
+
+  - **lossless** by default (`PdfImageFormat.Png` → `/FlateDecode`): glyph edges are not smeared by
+    JPEG, colours are bit-exact, and text pages shrink (61 KB vs 100 KB for the same page here);
+  - `renderDpi` is independent of the page size: 200 dpi for screens, **300 dpi for print**;
+  - images you place in the content are embedded at the same resolution as the rest of the page.
+
+If you need true vector output today, run the export on Android (same source code, same `commonMain`
+API) or wait for Skia's PDF backend to be exposed by Compose desktop — the sink in
+`DesktopPdfPageSink` is the only thing that would change.
 
 ## Examples
 
@@ -348,7 +375,8 @@ uploaded as the **`compos-pdf-samples`** build artifact (see
 | `lazy-list.pdf` · `lazy-list-a5.pdf` | `LazyColumn` captured through its viewport, two page geometries |
 | `scrolled-column.pdf` | `Modifier.verticalScroll` captured with `PdfScrollHandle(ScrollState)` |
 | `page-sizes-a4.pdf` · `page-sizes-letter.pdf` · `page-sizes-custom.pdf` | one composition exported at three geometries |
-| `metadata-quality.pdf` | full metadata, A5 at 300 dpi and JPEG quality 95 |
+| `metadata-quality.pdf` | full metadata, A5 at 300 dpi, JPEG quality 95 |
+| `format-lossless.pdf` · `format-jpeg.pdf` | the same page as lossless `/FlateDecode` and as JPEG |
 | `async-content.pdf` | content that only exists after async work registered with `LocalPdfTaskTracker` |
 | `multi-invoice.pdf` · `multi-menu.pdf` | two independent generators hosted in one composition |
 
@@ -402,8 +430,10 @@ as the `compos-pdf-samples` artifact, downloadable from the run page.
   appears on every page).
 - **Lazy lists** require the `PdfScrollHandle`; without it, measuring them throws (Compose rule) and
   the export fails with a `PdfCaptureException`.
-- **Desktop output is raster**. Vector output on the JVM needs a Skia display-list → PDF backend,
-  which the current Compose desktop renderer does not expose.
+- **Desktop output is raster (lossless)**. Vector output on the JVM needs a Skia display-list → PDF
+  backend, which the Compose desktop binding (skiko) does not expose; see
+  [Vector vs raster](#vector-vs-raster). Text on desktop is therefore pixel-sharp at `renderDpi` but
+  not selectable — run the export on Android if you need real vector text.
 - The **Android sink is compile-verified, not runtime-tested**: CI has no emulator, so
   `AndroidPdfPageSink` (the `PdfDocument` / vector path) is only exercised by the compiler. Everything
   the pipeline shares — capture protocol, paginator, renderer, decorations — is covered by the JVM

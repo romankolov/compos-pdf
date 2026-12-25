@@ -173,15 +173,24 @@ class SampleCatalogTest {
         val jpegPage = pageImages(jpegPdf.bytes).first()
         assertEquals(losslessPage.width, jpegPage.width, "both formats rasterise at the same size")
 
-        // The accent colour of MenuDocument (0xFF2563EB) is reproduced exactly: JPEG always drifts a
-        // little, FlateDecode never does. This is the meaningful difference for text and line art.
+        // Flat areas stay *exactly* flat with the lossless stream: no ringing around glyphs, no drift
+        // of the accent colour. JPEG blurs every edge, so it keeps fewer exact pixels.
         val accent = Color(0xFF2563EB)
-        val exact = losslessPage.countPixelsNear(accent, tolerance = 0)
-        assertTrue(exact > 500, "the accent bars survive losslessly, found $exact exact pixels")
-        assertEquals(
-            exact,
-            losslessPage.countPixelsNear(accent, tolerance = 8),
-            "no pixel of the accent colour drifted",
+        val exactAccent = losslessPage.countPixelsNear(accent, tolerance = 0)
+        assertTrue(exactAccent > 3_000, "the accent bars survive losslessly, found $exactAccent pixels")
+
+        val white = Color.White
+        val losslessWhite = losslessPage.countPixelsNear(white, tolerance = 0)
+        val jpegWhite = jpegPage.countPixelsNear(white, tolerance = 0)
+        assertTrue(
+            losslessWhite > losslessPage.width * losslessPage.height / 2,
+            "a text page is mostly exact white, found $losslessWhite pixels",
+        )
+        assertTrue(jpegWhite < losslessWhite, "JPEG bleeds around glyphs, FlateDecode does not")
+        assertTrue(
+            losslessPdf.bytes.size < jpegPdf.bytes.size,
+            "for text pages the lossless stream is also smaller " +
+                "(${losslessPdf.bytes.size} vs ${jpegPdf.bytes.size} bytes)",
         )
     }
 

@@ -204,13 +204,32 @@ if (pdf is PdfResult.Failure) {
 The exporter waits 5 s for the host to appear before giving up, so triggering an export from the very
 first frame (before the host is composed) is fine.
 
-## 12. Debugging: inspect the output
+## 12. Print-ready vs small files (JVM target)
+
+```kotlin
+// Print: 300 dpi, lossless page images, keep everything else default.
+val print = PdfConfig(renderDpi = 300, imageFormat = PdfImageFormat.Png)
+
+// Screen / e-mail: 150 dpi, JPEG keeps photo-heavy documents small.
+val screen = PdfConfig(
+    renderDpi = 150,
+    imageFormat = PdfImageFormat.Jpeg,
+    jpegQuality = 85,
+)
+```
+
+On Android both settings are ignored: the page is written as vector PDF through
+`android.graphics.pdf.PdfDocument`, so text stays selectable at any zoom. See the README section
+"Vector vs raster" for why the JVM target cannot do the same.
+
+## 13. Debugging: inspect the output
 
 The JVM tests ship tiny helpers you can copy:
 
 ```kotlin
-val jpegs: List<ByteArray> = extractJpegs(success.bytes)          // raw DCTDecode streams
-val image = ImageIO.read(jpegs.first().inputStream())             // javax.imageio on the desktop
+val pages = pageImages(success.bytes)     // decodes /FlateDecode and /DCTDecode page images
+val rgb = pages.first().getRGB(100, 100)
 ```
 
-Every page image is a verbatim JPEG, so `ImageIO` (or any viewer) can open it without a PDF parser.
+Each page is a single image XObject, so the test helpers in this repository can decode it without a
+PDF parser and assert exact pixel colours.
