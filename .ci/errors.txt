@@ -1,0 +1,4 @@
+e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:47:36: This library is experimental and can be unstable. Add @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class) annotation.
+FAILURE: Build failed with an exception.
+* What went wrong:
+Script compilation error:
