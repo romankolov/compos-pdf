@@ -1,27 +1,13 @@
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:1:35: 'annotation class ExperimentalComposeLibrary : Annotation' is deprecated. Please specify dependency via version catalog.
 w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:27:5: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:37:25: 'val runtime: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:38:25: 'val foundation: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:39:25: 'val ui: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:46:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:50:36: 'val uiTest: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:51:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:52:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:112:17: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:114:50: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:13:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
-w: file:///home/runner/work/compos-pdf/compos-pdf/sample/build.gradle.kts:14:36: 'val material3: String' is deprecated. Specify dependency directly.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
-w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/commonMain/kotlin/io/github/romankolov/composepdf/internal/PdfRenderer.kt:99:44 'constructor(defaultFontFamilyResolver: FontFamily.Resolver, defaultDensity: Density, defaultLayoutDirection: LayoutDirection, cacheSize: Int = ...): TextMeasurer' is deprecated. Replace with overload that takes a default locale list.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:199:23 No value passed for parameter 'resultProvider'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:199:35 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/PdfExportTest.kt:215:9 Candidate 'fun ComposeUiTest.awaitResult(resultProvider: () -> PdfResult?, timeoutMillis: Long = ...): PdfResult' is inapplicable because of a receiver type mismatch.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:98:19 No value passed for parameter 'resultProvider'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:98:31 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:132:19 No value passed for parameter 'resultProvider'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:132:31 Argument type mismatch: actual type is '() -> PdfResult?', but 'Long' was expected.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:144:13 Unresolved reference 'mainClock'.
-e: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/src/jvmTest/kotlin/io/github/romankolov/composepdf/examples/ExamplePdfTest.kt:145:27 Candidate 'fun SemanticsNodeInteractionsProvider.onRoot(useUnmergedTree: Boolean = ...): SemanticsNodeInteraction' is inapplicable because of a receiver type mismatch.
-FAILURE: Build completed with 2 failures.
-* What went wrong:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:39:25: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:40:25: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:41:25: 'val ui: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:48:33: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:52:36: 'val uiTest: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:53:36: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:54:44: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:110:17: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/compos-pdf/compos-pdf/compos-pdf/build.gradle.kts:112:50: 'val properties: (Mutable)Map<String, out Any?>' is deprecated. Deprecated in Java.
+FAILURE: Build failed with an exception.
 * What went wrong:
